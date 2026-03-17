@@ -289,6 +289,7 @@ import Graded.Modality.Instances.Erasure
 import Graded.Modality.Instances.Zero-one-many
 import Graded.Modality.Instances.Bounded-distributive-lattice
 import Graded.Modality.Instances.Set.Interval
+import Graded.Modality.Instances.Product
 
 -- Modality instances.
 import Graded.Modality.Instances.Erasure.Modality
