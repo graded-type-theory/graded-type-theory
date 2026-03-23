@@ -314,10 +314,11 @@ import Graded.Modality.Instances.Set.Interval.Implementation
 import Graded.Modality.Instances.Relevancy
 
 ------------------------------------------------------------------------
--- The mode instance Bounded-distributive-lattice
+-- Mode instances
 
 import Graded.Mode.Instances.Bounded-distributive-lattice
 import Graded.Modality.Instances.Bounded-distributive-lattice.Usage
+import Graded.Modality.Instances.Product
 
 ------------------------------------------------------------------------
 -- Modality morphisms and quantity translations
