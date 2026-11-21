@@ -651,6 +651,9 @@ import Graded.Heap.Soundness.Counterexample
 import Graded.Heap.Non-interference
 import Graded.Heap.Non-interference.Examples
 
+-- A combined resource correctness and non-interference property
+import Graded.Heap.Product
+
 -- Examples related to the abstract machine
 import Graded.Heap.Examples
 import Graded.Heap.Examples.Linearity
