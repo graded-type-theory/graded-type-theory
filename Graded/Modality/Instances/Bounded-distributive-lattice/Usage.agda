@@ -14,7 +14,7 @@ module Graded.Modality.Instances.Bounded-distributive-lattice.Usage
   {a} (M : Set a)
   (open Tools.Algebra M)
   (bl : Bounded-distributive-lattice)
-  (open Bounded-distributive-lattice bl)
+  (open Bounded-distributive-lattice bl using (⊤; ⊥; _∨_))
   (is-⊤? : (p : M) → Dec (p ≡ ⊤))
   (open Graded.Modality.Instances.Bounded-distributive-lattice _ bl is-⊤?)
   (open Graded.Mode.Instances.Bounded-distributive-lattice bl is-⊤?)
@@ -26,6 +26,7 @@ open Configuration C
 open import Graded.Context modality
 open import Graded.Context.Properties modality
 open import Graded.Modality M
+open import Graded.Modality.Properties modality
 open import Graded.Usage C
 open import Graded.Usage.Inversion C
 
@@ -35,15 +36,16 @@ open import Tools.Fin
 open import Tools.Function
 open import Tools.Product
 open import Tools.PropositionalEquality
+import Tools.Reasoning.PropositionalEquality
 
 open Modality modality
+private module 𝔹 = Bounded-distributive-lattice bl
 
 private variable
   x : Fin _
   p q r ℓ : M
   γ δ η θ : Conₘ _
-  A z s n : Term _
-
+  A z s n t u : Term _
 
 opaque
 
@@ -59,6 +61,18 @@ opaque
   inv-usage-var′ : γ ▸[ ℓ ] var x → γ ≤ᶜ 𝟘ᶜ , x ≔ ℓ
   inv-usage-var′ ▸x = inv-usage-var ▸x
 
+opaque
+
+  -- An alternative usage rule for applications.
+
+  ∘ₘ′ :
+    γ ▸[ ℓ ] t → δ ▸[ ℓ · p ] u →
+    γ +ᶜ δ ▸[ ℓ ] t ∘⟨ p ⟩ u
+  ∘ₘ′ {γ} {δ} {p} ▸t ▸u = sub (▸t ∘ₘ ▸u) $ begin
+    γ +ᶜ δ      ≤⟨ +ᶜ-monotoneʳ (·ᶜ-increasing (·-increasingʳ _ _)) ⟩
+    γ +ᶜ p ·ᶜ δ ∎
+    where
+    open ≤ᶜ-reasoning
 
 opaque
 
@@ -104,3 +118,22 @@ opaque
         𝟙 ·ᶜ θ +ᶜ nrᵢᶜ r δ η 0 ∧ᶜ η ≈⟨ +ᶜ-cong (·ᶜ-identityˡ _) (∧ᶜ-congʳ nrᵢᶜ-zero) ⟩
         θ +ᶜ δ ∧ᶜ η ≈⟨ +ᶜ≈ᶜ∧ᶜ ⟩
         θ ∧ᶜ δ ∧ᶜ η ∎)
+
+opaque
+
+  -- An alternative form of the side condition used in the usage rule for fst.
+
+  fst-side-condition-⇔ : p ≤ ℓ ⇔ ⌜ ℓ ⌝ · p ≤ ⌜ ℓ ⌝
+  fst-side-condition-⇔ {p} {ℓ}  =
+    (λ p≤ℓ → let open ≤-reasoning in begin
+      ℓ · p ≤⟨ ·-monotoneʳ p≤ℓ ⟩
+      ℓ · ℓ ≈⟨ ·-idem _ ⟩
+      ℓ     ∎) ,
+    (λ ℓp≤ℓ → let open Tools.Reasoning.PropositionalEquality in begin
+      p                 ≡˘⟨ 𝔹.∧-absorbs-∨ p ℓ ⟩
+      p ∧ (p ∨ ℓ)       ≡⟨ ∧-congˡ (𝔹.∨-comm _ _) ⟩
+      p ∧ (ℓ ∨ p)       ≡⟨ ∧-congˡ ℓp≤ℓ ⟩
+      p ∧ (ℓ ∨ p) ∧ ℓ   ≡⟨ ∧-congˡ (∧-congʳ (𝔹.∨-comm _ _)) ⟩
+      p ∧ (p ∨ ℓ) ∧ ℓ   ≡˘⟨ ∧-assoc _ _ _ ⟩
+      (p ∧ (p ∨ ℓ)) ∧ ℓ ≡⟨ ∧-congʳ (𝔹.∧-absorbs-∨ p ℓ) ⟩
+      p ∧ ℓ             ∎)

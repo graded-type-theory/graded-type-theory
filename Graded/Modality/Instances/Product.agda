@@ -168,7 +168,7 @@ opaque
 
 opaque
 
-  -- If the Product modality has a well-behaved zero than both 𝕄₁ and
+  -- If the Product modality has a well-behaved zero then both 𝕄₁ and
   -- 𝕄₂ are either trivial or have a well-behaved zero.
 
   Product-well-behaved-zero-trivial⊎well-behaved-zero :
