@@ -318,7 +318,12 @@ import Graded.Modality.Instances.Relevancy
 
 import Graded.Mode.Instances.Bounded-distributive-lattice
 import Graded.Modality.Instances.Bounded-distributive-lattice.Usage
-import Graded.Modality.Instances.Product
+import Graded.Mode.Instances.Product
+
+------------------------------------------------------------------------
+-- A non-mode instance
+
+import Graded.Mode.Instances.Zero-one-many
 
 ------------------------------------------------------------------------
 -- Modality morphisms and quantity translations
