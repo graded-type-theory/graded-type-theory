@@ -1,0 +1,687 @@
+<!DOCTYPE HTML>
+<html><head><meta charset="utf-8"><title>Everything</title><link rel="stylesheet" href="Agda.css"></head><body><pre class="Agda"><a id="1" class="Comment">------------------------------------------------------------------------</a>
+<a id="74" class="Comment">-- Graded modal type theory formalized in Agda</a>
+<a id="121" class="Comment">------------------------------------------------------------------------</a>
+
+<a id="195" class="Keyword">module</a> <a id="202" href="Everything.html" class="Module">Everything</a> <a id="213" class="Keyword">where</a>
+
+<a id="220" class="Comment">------------------------------------------------------------------------</a>
+<a id="293" class="Comment">-- A small library</a>
+
+<a id="313" class="Keyword">import</a> <a id="320" href="Tools.Level.html" class="Module">Tools.Level</a>
+<a id="332" class="Keyword">import</a> <a id="339" href="Tools.Unit.html" class="Module">Tools.Unit</a>
+<a id="350" class="Keyword">import</a> <a id="357" href="Tools.Sum.html" class="Module">Tools.Sum</a>
+<a id="367" class="Keyword">import</a> <a id="374" href="Tools.Relation.html" class="Module">Tools.Relation</a>
+<a id="389" class="Keyword">import</a> <a id="396" href="Tools.Product.html" class="Module">Tools.Product</a>
+<a id="410" class="Keyword">import</a> <a id="417" href="Tools.PropositionalEquality.html" class="Module">Tools.PropositionalEquality</a>
+<a id="445" class="Keyword">import</a> <a id="452" href="Tools.Empty.html" class="Module">Tools.Empty</a>
+<a id="464" class="Keyword">import</a> <a id="471" href="Tools.Function.html" class="Module">Tools.Function</a>
+<a id="486" class="Keyword">import</a> <a id="493" href="Tools.Maybe.html" class="Module">Tools.Maybe</a>
+<a id="505" class="Keyword">import</a> <a id="512" href="Tools.String.html" class="Module">Tools.String</a>
+
+<a id="526" class="Keyword">import</a> <a id="533" href="Tools.Reasoning.Preorder.html" class="Module">Tools.Reasoning.Preorder</a>
+<a id="558" class="Keyword">import</a> <a id="565" href="Tools.Reasoning.Equivalence.html" class="Module">Tools.Reasoning.Equivalence</a>
+<a id="593" class="Keyword">import</a> <a id="600" href="Tools.Reasoning.PartialOrder.html" class="Module">Tools.Reasoning.PartialOrder</a>
+<a id="629" class="Keyword">import</a> <a id="636" href="Tools.Reasoning.PropositionalEquality.html" class="Module">Tools.Reasoning.PropositionalEquality</a>
+
+<a id="675" class="Keyword">import</a> <a id="682" href="Tools.Bool.html" class="Module">Tools.Bool</a>
+<a id="693" class="Keyword">import</a> <a id="700" href="Tools.Nat.html" class="Module">Tools.Nat</a>
+<a id="710" class="Keyword">import</a> <a id="717" href="Tools.Size.html" class="Module">Tools.Size</a>
+<a id="728" class="Keyword">import</a> <a id="735" href="Tools.Size.Instances.html" class="Module">Tools.Size.Instances</a>
+<a id="756" class="Keyword">import</a> <a id="763" href="Tools.Fin.html" class="Module">Tools.Fin</a>
+<a id="773" class="Keyword">import</a> <a id="780" href="Tools.List.html" class="Module">Tools.List</a>
+<a id="791" class="Keyword">import</a> <a id="798" href="Tools.Vec.html" class="Module">Tools.Vec</a>
+<a id="808" class="Keyword">import</a> <a id="815" href="Tools.Algebra.html" class="Module">Tools.Algebra</a>
+
+<a id="830" class="Comment">------------------------------------------------------------------------</a>
+<a id="903" class="Comment">-- Graded modalities</a>
+
+<a id="925" class="Keyword">import</a> <a id="932" href="Graded.Modality.html" class="Module">Graded.Modality</a>
+<a id="948" class="Keyword">import</a> <a id="955" href="Graded.Modality.Nr-instances.html" class="Module">Graded.Modality.Nr-instances</a>
+<a id="984" class="Keyword">import</a> <a id="991" href="Graded.Modality.Omega-instances.html" class="Module">Graded.Modality.Omega-instances</a>
+
+<a id="1024" class="Comment">------------------------------------------------------------------------</a>
+<a id="1097" class="Comment">-- Properties of the modality semiring</a>
+
+<a id="1137" class="Keyword">import</a> <a id="1144" href="Graded.Modality.Properties.PartialOrder.html" class="Module">Graded.Modality.Properties.PartialOrder</a>
+<a id="1184" class="Keyword">import</a> <a id="1191" href="Graded.Modality.Properties.Equivalence.html" class="Module">Graded.Modality.Properties.Equivalence</a>
+<a id="1230" class="Keyword">import</a> <a id="1237" href="Graded.Modality.Properties.Meet.html" class="Module">Graded.Modality.Properties.Meet</a>
+<a id="1269" class="Keyword">import</a> <a id="1276" href="Graded.Modality.Properties.Multiplication.html" class="Module">Graded.Modality.Properties.Multiplication</a>
+<a id="1318" class="Keyword">import</a> <a id="1325" href="Graded.Modality.Properties.Addition.html" class="Module">Graded.Modality.Properties.Addition</a>
+<a id="1361" class="Keyword">import</a> <a id="1368" href="Graded.Modality.Properties.Division.html" class="Module">Graded.Modality.Properties.Division</a>
+<a id="1404" class="Keyword">import</a> <a id="1411" href="Graded.Modality.Properties.Has-well-behaved-zero.html" class="Module">Graded.Modality.Properties.Has-well-behaved-zero</a>
+<a id="1460" class="Keyword">import</a> <a id="1467" href="Graded.Modality.Properties.Star.html" class="Module">Graded.Modality.Properties.Star</a>
+<a id="1499" class="Keyword">import</a> <a id="1506" href="Graded.Modality.Properties.Greatest-lower-bound.html" class="Module">Graded.Modality.Properties.Greatest-lower-bound</a>
+<a id="1554" class="Keyword">import</a> <a id="1561" href="Graded.Modality.Properties.Natrec.html" class="Module">Graded.Modality.Properties.Natrec</a>
+<a id="1595" class="Keyword">import</a> <a id="1602" href="Graded.Modality.Properties.Subtraction.html" class="Module">Graded.Modality.Properties.Subtraction</a>
+<a id="1641" class="Keyword">import</a> <a id="1648" href="Graded.Modality.Properties.html" class="Module">Graded.Modality.Properties</a>
+
+<a id="1676" class="Comment">------------------------------------------------------------------------</a>
+<a id="1749" class="Comment">-- Some definitions that are re-exported from Definition.Untyped but</a>
+<a id="1818" class="Comment">-- do not depend on that module&#39;s module parameter</a>
+
+<a id="1870" class="Keyword">import</a> <a id="1877" href="Definition.Untyped.NotParametrised.html" class="Module">Definition.Untyped.NotParametrised</a>
+
+<a id="1913" class="Comment">------------------------------------------------------------------------</a>
+<a id="1986" class="Comment">-- Modality contexts and their properties</a>
+
+<a id="2029" class="Keyword">import</a> <a id="2036" href="Graded.Context.html" class="Module">Graded.Context</a>
+<a id="2051" class="Keyword">import</a> <a id="2058" href="Graded.Context.Properties.Equivalence.html" class="Module">Graded.Context.Properties.Equivalence</a>
+<a id="2096" class="Keyword">import</a> <a id="2103" href="Graded.Context.Properties.PartialOrder.html" class="Module">Graded.Context.Properties.PartialOrder</a>
+<a id="2142" class="Keyword">import</a> <a id="2149" href="Graded.Context.Properties.Meet.html" class="Module">Graded.Context.Properties.Meet</a>
+<a id="2180" class="Keyword">import</a> <a id="2187" href="Graded.Context.Properties.Addition.html" class="Module">Graded.Context.Properties.Addition</a>
+<a id="2222" class="Keyword">import</a> <a id="2229" href="Graded.Context.Properties.Multiplication.html" class="Module">Graded.Context.Properties.Multiplication</a>
+<a id="2270" class="Keyword">import</a> <a id="2277" href="Graded.Context.Properties.Natrec.html" class="Module">Graded.Context.Properties.Natrec</a>
+<a id="2310" class="Keyword">import</a> <a id="2317" href="Graded.Context.Properties.Star.html" class="Module">Graded.Context.Properties.Star</a>
+<a id="2348" class="Keyword">import</a> <a id="2355" href="Graded.Context.Properties.Lookup.html" class="Module">Graded.Context.Properties.Lookup</a>
+<a id="2388" class="Keyword">import</a> <a id="2395" href="Graded.Context.Properties.Update.html" class="Module">Graded.Context.Properties.Update</a>
+<a id="2428" class="Keyword">import</a> <a id="2435" href="Graded.Context.Properties.Has-well-behaved-zero.html" class="Module">Graded.Context.Properties.Has-well-behaved-zero</a>
+<a id="2483" class="Keyword">import</a> <a id="2490" href="Graded.Context.Properties.html" class="Module">Graded.Context.Properties</a>
+<a id="2516" class="Keyword">import</a> <a id="2523" href="Graded.Context.Weakening.html" class="Module">Graded.Context.Weakening</a>
+
+<a id="2549" class="Comment">------------------------------------------------------------------------</a>
+<a id="2622" class="Comment">-- Usage modes</a>
+
+<a id="2638" class="Keyword">import</a> <a id="2645" href="Graded.Mode.html" class="Module">Graded.Mode</a>
+
+<a id="2658" class="Comment">------------------------------------------------------------------------</a>
+<a id="2731" class="Comment">-- Some mode structures</a>
+
+<a id="2756" class="Keyword">import</a> <a id="2763" href="Graded.Mode.Instances.Zero-one.Variant.html" class="Module">Graded.Mode.Instances.Zero-one.Variant</a>
+<a id="2802" class="Keyword">import</a> <a id="2809" href="Graded.Mode.Instances.Zero-one.html" class="Module">Graded.Mode.Instances.Zero-one</a>
+<a id="2840" class="Keyword">import</a> <a id="2847" href="Graded.Mode.Instances.Trivial.html" class="Module">Graded.Mode.Instances.Trivial</a>
+
+<a id="2878" class="Comment">------------------------------------------------------------------------</a>
+<a id="2951" class="Comment">-- The type theory&#39;s syntax</a>
+
+<a id="2980" class="Keyword">import</a> <a id="2987" href="Definition.Untyped.html" class="Module">Definition.Untyped</a>
+<a id="3006" class="Keyword">import</a> <a id="3013" href="Definition.Untyped.Inversion.html" class="Module">Definition.Untyped.Inversion</a>
+<a id="3042" class="Keyword">import</a> <a id="3049" href="Definition.Untyped.Properties.NotParametrised.html" class="Module">Definition.Untyped.Properties.NotParametrised</a>
+<a id="3095" class="Keyword">import</a> <a id="3102" href="Definition.Untyped.Properties.html" class="Module">Definition.Untyped.Properties</a>
+<a id="3132" class="Keyword">import</a> <a id="3139" href="Definition.Untyped.No-box-cong-Quot.html" class="Module">Definition.Untyped.No-box-cong-Quot</a>
+
+<a id="3176" class="Comment">------------------------------------------------------------------------</a>
+<a id="3249" class="Comment">-- Configuration of the type and usage systems</a>
+
+<a id="3297" class="Keyword">import</a> <a id="3304" href="Configuration-types.Erased-matches.html" class="Module">Configuration-types.Erased-matches</a>
+<a id="3339" class="Keyword">import</a> <a id="3346" href="Configuration-types.Natrec.html" class="Module">Configuration-types.Natrec</a>
+<a id="3373" class="Keyword">import</a> <a id="3380" href="Configuration-types.Natrec.Instance.html" class="Module">Configuration-types.Natrec.Instance</a>
+<a id="3416" class="Keyword">import</a> <a id="3423" href="Configuration-types.Omega.html" class="Module">Configuration-types.Omega</a>
+<a id="3449" class="Keyword">import</a> <a id="3456" href="Configuration-types.html" class="Module">Configuration-types</a>
+<a id="3476" class="Keyword">import</a> <a id="3483" href="Configuration-types.Instance.Type-configuration.html" class="Module">Configuration-types.Instance.Type-configuration</a>
+<a id="3531" class="Keyword">import</a> <a id="3538" href="Configuration-types.Instance.Configuration.html" class="Module">Configuration-types.Instance.Configuration</a>
+
+<a id="3582" class="Comment">------------------------------------------------------------------------</a>
+<a id="3655" class="Comment">-- Assumptions used to decide typing (for a class of terms) and usage</a>
+
+<a id="3726" class="Keyword">import</a> <a id="3733" href="Definition.Typechecking.Decidable.Assumptions.html" class="Module">Definition.Typechecking.Decidable.Assumptions</a>
+<a id="3779" class="Keyword">import</a> <a id="3786" href="Graded.Usage.Decidable.Assumptions.html" class="Module">Graded.Usage.Decidable.Assumptions</a>
+
+<a id="3822" class="Comment">------------------------------------------------------------------------</a>
+<a id="3895" class="Comment">-- Functions that construct configurations</a>
+
+<a id="3939" class="Keyword">import</a> <a id="3946" href="Configuration-types.Type-configuration.html" class="Module">Configuration-types.Type-configuration</a>
+<a id="3985" class="Keyword">import</a> <a id="3992" href="Configuration-types.Configuration.html" class="Module">Configuration-types.Configuration</a>
+<a id="4026" class="Keyword">import</a> <a id="4033" href="Configuration-types.Configuration.Zero-one.html" class="Module">Configuration-types.Configuration.Zero-one</a>
+
+<a id="4077" class="Comment">------------------------------------------------------------------------</a>
+<a id="4150" class="Comment">-- More definitions related to syntax</a>
+
+<a id="4189" class="Keyword">import</a> <a id="4196" href="Definition.Untyped.Allowed-literal.html" class="Module">Definition.Untyped.Allowed-literal</a>
+<a id="4231" class="Keyword">import</a> <a id="4238" href="Definition.Untyped.Sup.html" class="Module">Definition.Untyped.Sup</a>
+<a id="4261" class="Keyword">import</a> <a id="4268" href="Definition.Typed.Decidable.Internal.Term.html" class="Module">Definition.Typed.Decidable.Internal.Term</a>
+<a id="4309" class="Keyword">import</a> <a id="4316" href="Definition.Typed.Decidable.Internal.Weakening.html" class="Module">Definition.Typed.Decidable.Internal.Weakening</a>
+<a id="4362" class="Keyword">import</a> <a id="4369" href="Definition.Typed.Decidable.Internal.Substitution.Primitive.html" class="Module">Definition.Typed.Decidable.Internal.Substitution.Primitive</a>
+<a id="4428" class="Keyword">import</a> <a id="4435" href="Definition.Typed.Decidable.Internal.Equality.html" class="Module">Definition.Typed.Decidable.Internal.Equality</a>
+<a id="4480" class="Keyword">import</a> <a id="4487" href="Definition.Untyped.Neutral.html" class="Module">Definition.Untyped.Neutral</a>
+<a id="4514" class="Keyword">import</a> <a id="4521" href="Definition.Untyped.Whnf.html" class="Module">Definition.Untyped.Whnf</a>
+<a id="4545" class="Keyword">import</a> <a id="4552" href="Definition.Untyped.Neutral.Atomic.html" class="Module">Definition.Untyped.Neutral.Atomic</a>
+<a id="4586" class="Keyword">import</a> <a id="4593" href="Definition.Untyped.Names-below.html" class="Module">Definition.Untyped.Names-below</a>
+<a id="4624" class="Keyword">import</a> <a id="4631" href="Definition.Untyped.Identity.html" class="Module">Definition.Untyped.Identity</a>
+<a id="4659" class="Keyword">import</a> <a id="4666" href="Definition.Untyped.Quotient.html" class="Module">Definition.Untyped.Quotient</a>
+<a id="4694" class="Keyword">import</a> <a id="4701" href="Definition.Untyped.Lift.html" class="Module">Definition.Untyped.Lift</a>
+<a id="4725" class="Keyword">import</a> <a id="4732" href="Definition.Untyped.Pi-Sigma.html" class="Module">Definition.Untyped.Pi-Sigma</a>
+<a id="4760" class="Keyword">import</a> <a id="4767" href="Definition.Untyped.Pi.html" class="Module">Definition.Untyped.Pi</a>
+<a id="4789" class="Keyword">import</a> <a id="4796" href="Definition.Untyped.Sigma.html" class="Module">Definition.Untyped.Sigma</a>
+<a id="4821" class="Keyword">import</a> <a id="4828" href="Definition.Untyped.Non-dependent.html" class="Module">Definition.Untyped.Non-dependent</a>
+<a id="4861" class="Keyword">import</a> <a id="4868" href="Definition.Untyped.Unit.html" class="Module">Definition.Untyped.Unit</a>
+<a id="4892" class="Keyword">import</a> <a id="4899" href="Definition.Untyped.Nat.html" class="Module">Definition.Untyped.Nat</a>
+<a id="4922" class="Keyword">import</a> <a id="4929" href="Definition.Untyped.Empty.html" class="Module">Definition.Untyped.Empty</a>
+<a id="4954" class="Keyword">import</a> <a id="4961" href="Definition.Untyped.Bool.OK.html" class="Module">Definition.Untyped.Bool.OK</a>
+<a id="4988" class="Keyword">import</a> <a id="4995" href="Definition.Untyped.Bool.html" class="Module">Definition.Untyped.Bool</a>
+<a id="5019" class="Keyword">import</a> <a id="5026" href="Definition.Untyped.Bool.Nr.html" class="Module">Definition.Untyped.Bool.Nr</a>
+<a id="5053" class="Keyword">import</a> <a id="5060" href="Definition.Untyped.Bool.Greatest-lower-bound.html" class="Module">Definition.Untyped.Bool.Greatest-lower-bound</a>
+<a id="5105" class="Keyword">import</a> <a id="5112" href="Definition.Untyped.Erased.Eta.html" class="Module">Definition.Untyped.Erased.Eta</a>
+<a id="5142" class="Keyword">import</a> <a id="5149" href="Definition.Untyped.Erased.No-eta.html" class="Module">Definition.Untyped.Erased.No-eta</a>
+<a id="5182" class="Keyword">import</a> <a id="5189" href="Definition.Untyped.Erased.html" class="Module">Definition.Untyped.Erased</a>
+<a id="5215" class="Keyword">import</a> <a id="5222" href="Definition.Untyped.Bool.Erased.html" class="Module">Definition.Untyped.Bool.Erased</a>
+<a id="5253" class="Keyword">import</a> <a id="5260" href="Definition.Untyped.Omega.html" class="Module">Definition.Untyped.Omega</a>
+<a id="5285" class="Keyword">import</a> <a id="5292" href="Definition.Untyped.Vec.html" class="Module">Definition.Untyped.Vec</a>
+<a id="5315" class="Keyword">import</a> <a id="5322" href="Definition.Untyped.List.html" class="Module">Definition.Untyped.List</a>
+<a id="5346" class="Keyword">import</a> <a id="5353" href="Definition.Untyped.Sum.html" class="Module">Definition.Untyped.Sum</a>
+<a id="5376" class="Keyword">import</a> <a id="5383" href="Graded.Derived.Unrestricted.Eta.Untyped.html" class="Module">Graded.Derived.Unrestricted.Eta.Untyped</a>
+
+<a id="5424" class="Comment">------------------------------------------------------------------------</a>
+<a id="5497" class="Comment">-- The type theory, along with some basic properties</a>
+
+<a id="5551" class="Keyword">import</a> <a id="5558" href="Definition.Typed.html" class="Module">Definition.Typed</a>
+<a id="5575" class="Keyword">import</a> <a id="5582" href="Definition.Typed.Size.html" class="Module">Definition.Typed.Size</a>
+<a id="5604" class="Keyword">import</a> <a id="5611" href="Definition.Typed.Reasoning.Term.Primitive.html" class="Module">Definition.Typed.Reasoning.Term.Primitive</a>
+<a id="5653" class="Keyword">import</a> <a id="5660" href="Definition.Typed.Properties.Admissible.Var.html" class="Module">Definition.Typed.Properties.Admissible.Var</a>
+<a id="5703" class="Keyword">import</a> <a id="5710" href="Definition.Typed.Properties.Well-formed.html" class="Module">Definition.Typed.Properties.Well-formed</a>
+<a id="5750" class="Keyword">import</a> <a id="5757" href="Definition.Typed.Properties.Admissible.Level.Primitive.html" class="Module">Definition.Typed.Properties.Admissible.Level.Primitive</a>
+<a id="5812" class="Keyword">import</a> <a id="5819" href="Definition.Typed.Reasoning.Level.html" class="Module">Definition.Typed.Reasoning.Level</a>
+<a id="5852" class="Keyword">import</a> <a id="5859" href="Definition.Typed.Properties.Admissible.U.Primitive.html" class="Module">Definition.Typed.Properties.Admissible.U.Primitive</a>
+<a id="5910" class="Keyword">import</a> <a id="5917" href="Definition.Typed.Inversion.Primitive.html" class="Module">Definition.Typed.Inversion.Primitive</a>
+<a id="5954" class="Keyword">import</a> <a id="5961" href="Definition.Typed.Properties.Definition.Primitive.html" class="Module">Definition.Typed.Properties.Definition.Primitive</a>
+<a id="6010" class="Keyword">import</a> <a id="6017" href="Definition.Typed.Weakening.html" class="Module">Definition.Typed.Weakening</a>
+<a id="6044" class="Keyword">import</a> <a id="6051" href="Definition.Typed.Weakening.Definition.html" class="Module">Definition.Typed.Weakening.Definition</a>
+<a id="6089" class="Keyword">import</a> <a id="6096" href="Definition.Typed.Weakening.Combined.html" class="Module">Definition.Typed.Weakening.Combined</a>
+<a id="6132" class="Keyword">import</a> <a id="6139" href="Definition.Typed.Stability.Primitive.html" class="Module">Definition.Typed.Stability.Primitive</a>
+<a id="6176" class="Keyword">import</a> <a id="6183" href="Definition.Typed.Substitution.Primitive.Primitive.html" class="Module">Definition.Typed.Substitution.Primitive.Primitive</a>
+<a id="6233" class="Keyword">import</a> <a id="6240" href="Definition.Typed.Properties.Admissible.Erased.Primitive.html" class="Module">Definition.Typed.Properties.Admissible.Erased.Primitive</a>
+<a id="6296" class="Keyword">import</a> <a id="6303" href="Definition.Typed.Properties.Admissible.Quotient.Primitive.html" class="Module">Definition.Typed.Properties.Admissible.Quotient.Primitive</a>
+<a id="6361" class="Keyword">import</a> <a id="6368" href="Definition.Typed.Well-formed.html" class="Module">Definition.Typed.Well-formed</a>
+<a id="6397" class="Keyword">import</a> <a id="6404" href="Definition.Typed.Properties.Admissible.U.html" class="Module">Definition.Typed.Properties.Admissible.U</a>
+<a id="6445" class="Keyword">import</a> <a id="6452" href="Definition.Typed.Substitution.Primitive.html" class="Module">Definition.Typed.Substitution.Primitive</a>
+<a id="6492" class="Keyword">import</a> <a id="6499" href="Definition.Typed.Properties.Admissible.Equality.html" class="Module">Definition.Typed.Properties.Admissible.Equality</a>
+<a id="6547" class="Keyword">import</a> <a id="6554" href="Definition.Typed.Properties.Admissible.Identity.Primitive.html" class="Module">Definition.Typed.Properties.Admissible.Identity.Primitive</a>
+<a id="6612" class="Keyword">import</a> <a id="6619" href="Definition.Typed.Properties.Reduction.html" class="Module">Definition.Typed.Properties.Reduction</a>
+<a id="6657" class="Keyword">import</a> <a id="6664" href="Definition.Typed.Reasoning.Reduction.html" class="Module">Definition.Typed.Reasoning.Reduction</a>
+<a id="6701" class="Keyword">import</a> <a id="6708" href="Definition.Typed.Reasoning.Term.html" class="Module">Definition.Typed.Reasoning.Term</a>
+<a id="6740" class="Keyword">import</a> <a id="6747" href="Definition.Typed.Reasoning.Type.html" class="Module">Definition.Typed.Reasoning.Type</a>
+<a id="6779" class="Keyword">import</a> <a id="6786" href="Definition.Typed.Syntactic.html" class="Module">Definition.Typed.Syntactic</a>
+<a id="6813" class="Keyword">import</a> <a id="6820" href="Definition.Typed.Properties.Admissible.Nat.Primitive.html" class="Module">Definition.Typed.Properties.Admissible.Nat.Primitive</a>
+<a id="6873" class="Keyword">import</a> <a id="6880" href="Definition.Typed.Stability.html" class="Module">Definition.Typed.Stability</a>
+<a id="6907" class="Keyword">import</a> <a id="6914" href="Definition.Typed.Inversion.html" class="Module">Definition.Typed.Inversion</a>
+<a id="6941" class="Keyword">import</a> <a id="6948" href="Definition.Typed.Properties.Admissible.Level.html" class="Module">Definition.Typed.Properties.Admissible.Level</a>
+<a id="6993" class="Keyword">import</a> <a id="7000" href="Definition.Typed.Properties.Admissible.Lift.html" class="Module">Definition.Typed.Properties.Admissible.Lift</a>
+<a id="7044" class="Keyword">import</a> <a id="7051" href="Definition.Typed.Properties.Admissible.Pi-Sigma.html" class="Module">Definition.Typed.Properties.Admissible.Pi-Sigma</a>
+<a id="7099" class="Keyword">import</a> <a id="7106" href="Definition.Typed.Properties.Admissible.Pi.html" class="Module">Definition.Typed.Properties.Admissible.Pi</a>
+<a id="7148" class="Keyword">import</a> <a id="7155" href="Definition.Typed.Properties.Admissible.Nat.html" class="Module">Definition.Typed.Properties.Admissible.Nat</a>
+<a id="7198" class="Keyword">import</a> <a id="7205" href="Definition.Typed.Properties.Admissible.Unit.html" class="Module">Definition.Typed.Properties.Admissible.Unit</a>
+<a id="7249" class="Keyword">import</a> <a id="7256" href="Definition.Typed.Properties.Admissible.Empty.html" class="Module">Definition.Typed.Properties.Admissible.Empty</a>
+<a id="7301" class="Keyword">import</a> <a id="7308" href="Definition.Typed.Properties.Admissible.Identity.html" class="Module">Definition.Typed.Properties.Admissible.Identity</a>
+<a id="7356" class="Keyword">import</a> <a id="7363" href="Definition.Typed.Properties.Admissible.Sigma.html" class="Module">Definition.Typed.Properties.Admissible.Sigma</a>
+<a id="7408" class="Keyword">import</a> <a id="7415" href="Definition.Typed.Properties.Admissible.Non-dependent.html" class="Module">Definition.Typed.Properties.Admissible.Non-dependent</a>
+<a id="7468" class="Keyword">import</a> <a id="7475" href="Definition.Typed.Properties.Admissible.Erased.Eta.html" class="Module">Definition.Typed.Properties.Admissible.Erased.Eta</a>
+<a id="7525" class="Keyword">import</a> <a id="7532" href="Definition.Typed.Properties.Admissible.Erased.No-eta.html" class="Module">Definition.Typed.Properties.Admissible.Erased.No-eta</a>
+<a id="7585" class="Keyword">import</a> <a id="7592" href="Definition.Typed.Properties.Admissible.Erased.html" class="Module">Definition.Typed.Properties.Admissible.Erased</a>
+<a id="7638" class="Keyword">import</a> <a id="7645" href="Definition.Typed.Properties.Admissible.Quotient.html" class="Module">Definition.Typed.Properties.Admissible.Quotient</a>
+<a id="7693" class="Keyword">import</a> <a id="7700" href="Definition.Typed.Properties.Admissible.Bool.OK.html" class="Module">Definition.Typed.Properties.Admissible.Bool.OK</a>
+<a id="7747" class="Keyword">import</a> <a id="7754" href="Definition.Typed.Properties.Admissible.Omega.html" class="Module">Definition.Typed.Properties.Admissible.Omega</a>
+<a id="7799" class="Keyword">import</a> <a id="7806" href="Definition.Typed.Properties.Definition.html" class="Module">Definition.Typed.Properties.Definition</a>
+<a id="7845" class="Keyword">import</a> <a id="7852" href="Definition.Typed.Properties.Transparentisation.html" class="Module">Definition.Typed.Properties.Transparentisation</a>
+<a id="7899" class="Keyword">import</a> <a id="7906" href="Definition.Typed.Substitution.html" class="Module">Definition.Typed.Substitution</a>
+<a id="7936" class="Keyword">import</a> <a id="7943" href="Definition.Typed.Properties.html" class="Module">Definition.Typed.Properties</a>
+<a id="7971" class="Keyword">import</a> <a id="7978" href="Definition.Typed.Names-below.html" class="Module">Definition.Typed.Names-below</a>
+<a id="8007" class="Keyword">import</a> <a id="8014" href="Definition.Typed.EqualityRelation.html" class="Module">Definition.Typed.EqualityRelation</a>
+<a id="8048" class="Keyword">import</a> <a id="8055" href="Definition.Typed.EqualityRelation.Instance.html" class="Module">Definition.Typed.EqualityRelation.Instance</a>
+<a id="8098" class="Keyword">import</a> <a id="8105" href="Definition.Typed.EqRelInstance.html" class="Module">Definition.Typed.EqRelInstance</a>
+
+<a id="8137" class="Comment">------------------------------------------------------------------------</a>
+<a id="8210" class="Comment">-- The usage relation</a>
+
+<a id="8233" class="Keyword">import</a> <a id="8240" href="Graded.Usage.html" class="Module">Graded.Usage</a>
+<a id="8253" class="Keyword">import</a> <a id="8260" href="Graded.Usage.Weakening.html" class="Module">Graded.Usage.Weakening</a>
+<a id="8283" class="Keyword">import</a> <a id="8290" href="Graded.Usage.Inversion.html" class="Module">Graded.Usage.Inversion</a>
+<a id="8313" class="Keyword">import</a> <a id="8320" href="Graded.Usage.Properties.html" class="Module">Graded.Usage.Properties</a>
+<a id="8344" class="Keyword">import</a> <a id="8351" href="Graded.Usage.Properties.Zero-one.html" class="Module">Graded.Usage.Properties.Zero-one</a>
+<a id="8384" class="Keyword">import</a> <a id="8391" href="Graded.Usage.Restrictions.Satisfied.html" class="Module">Graded.Usage.Restrictions.Satisfied</a>
+<a id="8427" class="Keyword">import</a> <a id="8434" href="Graded.Usage.Properties.Has-well-behaved-zero.html" class="Module">Graded.Usage.Properties.Has-well-behaved-zero</a>
+
+<a id="8481" class="Comment">------------------------------------------------------------------------</a>
+<a id="8554" class="Comment">-- Grade substitutions</a>
+
+<a id="8578" class="Keyword">import</a> <a id="8585" href="Graded.Substitution.html" class="Module">Graded.Substitution</a>
+<a id="8605" class="Keyword">import</a> <a id="8612" href="Graded.Substitution.Properties.html" class="Module">Graded.Substitution.Properties</a>
+<a id="8643" class="Keyword">import</a> <a id="8650" href="Graded.Substitution.Properties.Zero-one.html" class="Module">Graded.Substitution.Properties.Zero-one</a>
+
+<a id="8691" class="Comment">------------------------------------------------------------------------</a>
+<a id="8764" class="Comment">-- Some derived definitions related to usage</a>
+
+<a id="8810" class="Comment">-- Properties related to usage and certain type formers.</a>
+<a id="8867" class="Keyword">import</a> <a id="8874" href="Graded.Derived.Non-dependent.html" class="Module">Graded.Derived.Non-dependent</a>
+<a id="8903" class="Keyword">import</a> <a id="8910" href="Graded.Derived.Identity.html" class="Module">Graded.Derived.Identity</a>
+<a id="8934" class="Keyword">import</a> <a id="8941" href="Graded.Derived.Unit.html" class="Module">Graded.Derived.Unit</a>
+<a id="8961" class="Keyword">import</a> <a id="8968" href="Graded.Derived.Nat.html" class="Module">Graded.Derived.Nat</a>
+<a id="8987" class="Keyword">import</a> <a id="8994" href="Graded.Derived.Empty.html" class="Module">Graded.Derived.Empty</a>
+<a id="9015" class="Keyword">import</a> <a id="9022" href="Graded.Derived.Lift.html" class="Module">Graded.Derived.Lift</a>
+<a id="9042" class="Keyword">import</a> <a id="9049" href="Graded.Derived.Pi-Sigma.html" class="Module">Graded.Derived.Pi-Sigma</a>
+<a id="9073" class="Keyword">import</a> <a id="9080" href="Graded.Derived.Pi.html" class="Module">Graded.Derived.Pi</a>
+<a id="9098" class="Keyword">import</a> <a id="9105" href="Graded.Derived.Sigma.html" class="Module">Graded.Derived.Sigma</a>
+<a id="9126" class="Keyword">import</a> <a id="9133" href="Graded.Derived.Sigma.Zero-one.html" class="Module">Graded.Derived.Sigma.Zero-one</a>
+<a id="9163" class="Keyword">import</a> <a id="9170" href="Graded.Derived.Sup.html" class="Module">Graded.Derived.Sup</a>
+<a id="9189" class="Keyword">import</a> <a id="9196" href="Graded.Derived.Erased.Usage.Eta.html" class="Module">Graded.Derived.Erased.Usage.Eta</a>
+<a id="9228" class="Keyword">import</a> <a id="9235" href="Graded.Derived.Erased.Usage.No-eta.html" class="Module">Graded.Derived.Erased.Usage.No-eta</a>
+<a id="9270" class="Keyword">import</a> <a id="9277" href="Graded.Derived.Erased.Usage.No-eta.Zero-one.html" class="Module">Graded.Derived.Erased.Usage.No-eta.Zero-one</a>
+<a id="9321" class="Keyword">import</a> <a id="9328" href="Graded.Derived.Erased.Usage.html" class="Module">Graded.Derived.Erased.Usage</a>
+<a id="9356" class="Keyword">import</a> <a id="9363" href="Graded.Derived.Erased.Usage.Zero-one.html" class="Module">Graded.Derived.Erased.Usage.Zero-one</a>
+<a id="9400" class="Keyword">import</a> <a id="9407" href="Graded.Derived.Bool.Nr.html" class="Module">Graded.Derived.Bool.Nr</a>
+<a id="9430" class="Keyword">import</a> <a id="9437" href="Graded.Derived.Bool.Greatest-lower-bound.html" class="Module">Graded.Derived.Bool.Greatest-lower-bound</a>
+<a id="9478" class="Keyword">import</a> <a id="9485" href="Graded.Derived.Bool.Erased.html" class="Module">Graded.Derived.Bool.Erased</a>
+<a id="9512" class="Keyword">import</a> <a id="9519" href="Graded.Derived.Unrestricted.Eta.Usage.html" class="Module">Graded.Derived.Unrestricted.Eta.Usage</a>
+<a id="9557" class="Keyword">import</a> <a id="9564" href="Graded.Derived.Omega.html" class="Module">Graded.Derived.Omega</a>
+<a id="9585" class="Keyword">import</a> <a id="9592" href="Graded.Derived.Omega.Zero-one.html" class="Module">Graded.Derived.Omega.Zero-one</a>
+<a id="9622" class="Keyword">import</a> <a id="9629" href="Graded.Derived.Vec.html" class="Module">Graded.Derived.Vec</a>
+<a id="9648" class="Keyword">import</a> <a id="9655" href="Graded.Derived.List.html" class="Module">Graded.Derived.List</a>
+<a id="9675" class="Keyword">import</a> <a id="9682" href="Graded.Derived.Sum.html" class="Module">Graded.Derived.Sum</a>
+
+<a id="9702" class="Comment">------------------------------------------------------------------------</a>
+<a id="9775" class="Comment">-- Assumptions used to state the theorems in Graded.FullReduction</a>
+
+<a id="9842" class="Keyword">import</a> <a id="9849" href="Graded.FullReduction.Assumptions.html" class="Module">Graded.FullReduction.Assumptions</a>
+
+<a id="9883" class="Comment">------------------------------------------------------------------------</a>
+<a id="9956" class="Comment">-- Modality instances</a>
+
+<a id="9979" class="Comment">-- Some structures that are not modalities.</a>
+<a id="10023" class="Keyword">import</a> <a id="10030" href="Graded.Modality.Instances.Set.html" class="Module">Graded.Modality.Instances.Set</a>
+<a id="10060" class="Keyword">import</a> <a id="10067" href="Graded.Modality.Instances.Set.Non-empty.html" class="Module">Graded.Modality.Instances.Set.Non-empty</a>
+<a id="10107" class="Keyword">import</a> <a id="10114" href="Graded.Modality.Instances.Set.Non-empty.Implementation.html" class="Module">Graded.Modality.Instances.Set.Non-empty.Implementation</a>
+
+<a id="10170" class="Comment">-- Modality pseudo-instances.</a>
+<a id="10200" class="Keyword">import</a> <a id="10207" href="Graded.Modality.Instances.LowerBounded.html" class="Module">Graded.Modality.Instances.LowerBounded</a>
+<a id="10246" class="Keyword">import</a> <a id="10253" href="Graded.Modality.Instances.BoundedStar.html" class="Module">Graded.Modality.Instances.BoundedStar</a>
+<a id="10291" class="Keyword">import</a> <a id="10298" href="Graded.Modality.Instances.Finite.html" class="Module">Graded.Modality.Instances.Finite</a>
+<a id="10331" class="Keyword">import</a> <a id="10338" href="Graded.Modality.Instances.Recursive.Sequences.html" class="Module">Graded.Modality.Instances.Recursive.Sequences</a>
+<a id="10384" class="Keyword">import</a> <a id="10391" href="Graded.Modality.Instances.Recursive.html" class="Module">Graded.Modality.Instances.Recursive</a>
+<a id="10427" class="Keyword">import</a> <a id="10434" href="Graded.Modality.Instances.Erasure.html" class="Module">Graded.Modality.Instances.Erasure</a>
+<a id="10468" class="Keyword">import</a> <a id="10475" href="Graded.Modality.Instances.Zero-one-many.html" class="Module">Graded.Modality.Instances.Zero-one-many</a>
+<a id="10515" class="Keyword">import</a> <a id="10522" href="Graded.Modality.Instances.Bounded-distributive-lattice.html" class="Module">Graded.Modality.Instances.Bounded-distributive-lattice</a>
+<a id="10577" class="Keyword">import</a> <a id="10584" href="Graded.Modality.Instances.Set.Interval.html" class="Module">Graded.Modality.Instances.Set.Interval</a>
+<a id="10623" class="Keyword">import</a> <a id="10630" href="Graded.Modality.Instances.Product.html" class="Module">Graded.Modality.Instances.Product</a>
+
+<a id="10665" class="Comment">-- Modality instances.</a>
+<a id="10688" class="Keyword">import</a> <a id="10695" href="Graded.Modality.Instances.Erasure.Modality.html" class="Module">Graded.Modality.Instances.Erasure.Modality</a>
+<a id="10738" class="Keyword">import</a> <a id="10745" href="Graded.Modality.Instances.Erasure.Properties.html" class="Module">Graded.Modality.Instances.Erasure.Properties</a>
+<a id="10790" class="Keyword">import</a> <a id="10797" href="Graded.Modality.Instances.Unit.html" class="Module">Graded.Modality.Instances.Unit</a>
+<a id="10828" class="Keyword">import</a> <a id="10835" href="Graded.Modality.Instances.Affine.html" class="Module">Graded.Modality.Instances.Affine</a>
+<a id="10868" class="Keyword">import</a> <a id="10875" href="Graded.Modality.Instances.Linearity.html" class="Module">Graded.Modality.Instances.Linearity</a>
+<a id="10911" class="Keyword">import</a> <a id="10918" href="Graded.Modality.Instances.Linearity.Properties.html" class="Module">Graded.Modality.Instances.Linearity.Properties</a>
+<a id="10965" class="Keyword">import</a> <a id="10972" href="Graded.Modality.Instances.Linear-or-affine.html" class="Module">Graded.Modality.Instances.Linear-or-affine</a>
+<a id="11015" class="Keyword">import</a> <a id="11022" href="Graded.Modality.Instances.Information-flow.html" class="Module">Graded.Modality.Instances.Information-flow</a>
+<a id="11065" class="Keyword">import</a> <a id="11072" href="Graded.Modality.Instances.Zero-below-one.html" class="Module">Graded.Modality.Instances.Zero-below-one</a>
+<a id="11113" class="Keyword">import</a> <a id="11120" href="Graded.Modality.Instances.Nat.html" class="Module">Graded.Modality.Instances.Nat</a>
+<a id="11150" class="Keyword">import</a> <a id="11157" href="Graded.Modality.Instances.Nat-plus-infinity.html" class="Module">Graded.Modality.Instances.Nat-plus-infinity</a>
+<a id="11201" class="Keyword">import</a> <a id="11208" href="Graded.Modality.Instances.Exact-or-at-most.html" class="Module">Graded.Modality.Instances.Exact-or-at-most</a>
+<a id="11251" class="Keyword">import</a>
+  <a id="11260" href="Graded.Modality.Instances.Bounded-distributive-lattice.No-division.html" class="Module">Graded.Modality.Instances.Bounded-distributive-lattice.No-division</a>
+<a id="11327" class="Keyword">import</a>
+  <a id="11336" href="Graded.Modality.Instances.Bounded-distributive-lattice.Nat-plus-infinity.html" class="Module">Graded.Modality.Instances.Bounded-distributive-lattice.Nat-plus-infinity</a>
+<a id="11409" class="Keyword">import</a>
+  <a id="11418" href="Graded.Modality.Instances.Bounded-distributive-lattice.Downward-closed.html" class="Module">Graded.Modality.Instances.Bounded-distributive-lattice.Downward-closed</a>
+<a id="11489" class="Keyword">import</a> <a id="11496" href="Graded.Modality.Instances.Set.Interval.Implementation.html" class="Module">Graded.Modality.Instances.Set.Interval.Implementation</a>
+<a id="11550" class="Keyword">import</a> <a id="11557" href="Graded.Modality.Instances.Relevancy.html" class="Module">Graded.Modality.Instances.Relevancy</a>
+
+<a id="11594" class="Comment">------------------------------------------------------------------------</a>
+<a id="11667" class="Comment">-- Mode instances</a>
+
+<a id="11686" class="Keyword">import</a> <a id="11693" href="Graded.Mode.Instances.Bounded-distributive-lattice.html" class="Module">Graded.Mode.Instances.Bounded-distributive-lattice</a>
+<a id="11744" class="Keyword">import</a> <a id="11751" href="Graded.Modality.Instances.Bounded-distributive-lattice.Usage.html" class="Module">Graded.Modality.Instances.Bounded-distributive-lattice.Usage</a>
+<a id="11812" class="Keyword">import</a> <a id="11819" href="Graded.Mode.Instances.Product.html" class="Module">Graded.Mode.Instances.Product</a>
+
+<a id="11850" class="Comment">------------------------------------------------------------------------</a>
+<a id="11923" class="Comment">-- A non-mode instance</a>
+
+<a id="11947" class="Keyword">import</a> <a id="11954" href="Graded.Mode.Instances.Zero-one-many.html" class="Module">Graded.Mode.Instances.Zero-one-many</a>
+
+<a id="11991" class="Comment">------------------------------------------------------------------------</a>
+<a id="12064" class="Comment">-- Modality morphisms and quantity translations</a>
+
+<a id="12113" class="Keyword">import</a> <a id="12120" href="Definition.Untyped.QuantityTranslation.html" class="Module">Definition.Untyped.QuantityTranslation</a>
+<a id="12159" class="Keyword">import</a> <a id="12166" href="Definition.Untyped.QuantityTranslation.Identity.html" class="Module">Definition.Untyped.QuantityTranslation.Identity</a>
+<a id="12214" class="Keyword">import</a> <a id="12221" href="Graded.Modality.Morphism.html" class="Module">Graded.Modality.Morphism</a>
+<a id="12246" class="Keyword">import</a> <a id="12253" href="Graded.Modality.Morphism.Examples.html" class="Module">Graded.Modality.Morphism.Examples</a>
+<a id="12287" class="Keyword">import</a> <a id="12294" href="Graded.Context.QuantityTranslation.html" class="Module">Graded.Context.QuantityTranslation</a>
+<a id="12329" class="Keyword">import</a> <a id="12336" href="Graded.Mode.Instances.Zero-one.QuantityTranslation.Primitive.html" class="Module">Graded.Mode.Instances.Zero-one.QuantityTranslation.Primitive</a>
+<a id="12397" class="Keyword">import</a> <a id="12404" href="Graded.Modality.Morphism.Type-configuration.html" class="Module">Graded.Modality.Morphism.Type-configuration</a>
+<a id="12448" class="Keyword">import</a> <a id="12455" href="Graded.Modality.Morphism.Type-configuration.Examples.html" class="Module">Graded.Modality.Morphism.Type-configuration.Examples</a>
+<a id="12508" class="Keyword">import</a> <a id="12515" href="Graded.Modality.Morphism.Configuration.html" class="Module">Graded.Modality.Morphism.Configuration</a>
+<a id="12554" class="Keyword">import</a> <a id="12561" href="Graded.Modality.Morphism.Configuration.Examples.html" class="Module">Graded.Modality.Morphism.Configuration.Examples</a>
+<a id="12609" class="Keyword">import</a> <a id="12616" href="Graded.Mode.Instances.Zero-one.QuantityTranslation.html" class="Module">Graded.Mode.Instances.Zero-one.QuantityTranslation</a>
+<a id="12667" class="Keyword">import</a> <a id="12674" href="Graded.Mode.Instances.Zero-one.QuantityTranslation.Identity.html" class="Module">Graded.Mode.Instances.Zero-one.QuantityTranslation.Identity</a>
+<a id="12734" class="Keyword">import</a> <a id="12741" href="Graded.Modality.Morphism.Forward-instances.html" class="Module">Graded.Modality.Morphism.Forward-instances</a>
+<a id="12784" class="Keyword">import</a> <a id="12791" href="Graded.Modality.Morphism.Backward-instances.html" class="Module">Graded.Modality.Morphism.Backward-instances</a>
+<a id="12835" class="Keyword">import</a> <a id="12842" href="Definition.Typed.QuantityTranslation.html" class="Module">Definition.Typed.QuantityTranslation</a>
+<a id="12879" class="Keyword">import</a> <a id="12886" href="Definition.Typed.With-equality-reflection.html" class="Module">Definition.Typed.With-equality-reflection</a>
+<a id="12928" class="Keyword">import</a> <a id="12935" href="Graded.Usage.QuantityTranslation.html" class="Module">Graded.Usage.QuantityTranslation</a>
+<a id="12968" class="Keyword">import</a> <a id="12975" href="Graded.Context.QuantityTranslation.Identity.html" class="Module">Graded.Context.QuantityTranslation.Identity</a>
+
+<a id="13020" class="Comment">------------------------------------------------------------------------</a>
+<a id="13093" class="Comment">-- Properties of the type theory</a>
+
+<a id="13127" class="Comment">-- The logical relation for reducibility.</a>
+<a id="13169" class="Keyword">import</a> <a id="13176" href="Definition.LogicalRelation.Weakening.Restricted.html" class="Module">Definition.LogicalRelation.Weakening.Restricted</a>
+<a id="13224" class="Keyword">import</a> <a id="13231" href="Definition.LogicalRelation.html" class="Module">Definition.LogicalRelation</a>
+<a id="13258" class="Keyword">import</a> <a id="13265" href="Definition.LogicalRelation.Properties.Kit.html" class="Module">Definition.LogicalRelation.Properties.Kit</a>
+<a id="13307" class="Keyword">import</a> <a id="13314" href="Definition.LogicalRelation.Properties.Quotient.html" class="Module">Definition.LogicalRelation.Properties.Quotient</a>
+<a id="13361" class="Keyword">import</a> <a id="13368" href="Definition.LogicalRelation.Properties.Whnf.html" class="Module">Definition.LogicalRelation.Properties.Whnf</a>
+<a id="13411" class="Keyword">import</a> <a id="13418" href="Definition.LogicalRelation.Properties.Primitive.html" class="Module">Definition.LogicalRelation.Properties.Primitive</a>
+<a id="13466" class="Keyword">import</a> <a id="13473" href="Definition.LogicalRelation.Properties.Reflexivity.html" class="Module">Definition.LogicalRelation.Properties.Reflexivity</a>
+<a id="13523" class="Keyword">import</a> <a id="13530" href="Definition.LogicalRelation.Unary.html" class="Module">Definition.LogicalRelation.Unary</a>
+<a id="13563" class="Keyword">import</a> <a id="13570" href="Definition.LogicalRelation.Properties.Escape.html" class="Module">Definition.LogicalRelation.Properties.Escape</a>
+<a id="13615" class="Keyword">import</a> <a id="13622" href="Definition.LogicalRelation.ShapeView.html" class="Module">Definition.LogicalRelation.ShapeView</a>
+<a id="13659" class="Keyword">import</a> <a id="13666" href="Definition.LogicalRelation.Irrelevance.html" class="Module">Definition.LogicalRelation.Irrelevance</a>
+<a id="13705" class="Keyword">import</a> <a id="13712" href="Definition.LogicalRelation.Properties.Conversion.html" class="Module">Definition.LogicalRelation.Properties.Conversion</a>
+<a id="13761" class="Keyword">import</a> <a id="13768" href="Definition.LogicalRelation.Properties.Embedding.html" class="Module">Definition.LogicalRelation.Properties.Embedding</a>
+<a id="13816" class="Keyword">import</a> <a id="13823" href="Definition.LogicalRelation.Properties.Symmetry.html" class="Module">Definition.LogicalRelation.Properties.Symmetry</a>
+<a id="13870" class="Keyword">import</a> <a id="13877" href="Definition.LogicalRelation.Properties.Neutral.html" class="Module">Definition.LogicalRelation.Properties.Neutral</a>
+<a id="13923" class="Keyword">import</a> <a id="13930" href="Definition.LogicalRelation.Properties.Transitivity.html" class="Module">Definition.LogicalRelation.Properties.Transitivity</a>
+<a id="13981" class="Keyword">import</a> <a id="13988" href="Definition.LogicalRelation.Properties.Reduction.html" class="Module">Definition.LogicalRelation.Properties.Reduction</a>
+<a id="14036" class="Keyword">import</a> <a id="14043" href="Definition.LogicalRelation.Properties.html" class="Module">Definition.LogicalRelation.Properties</a>
+<a id="14081" class="Keyword">import</a> <a id="14088" href="Definition.LogicalRelation.Weakening.html" class="Module">Definition.LogicalRelation.Weakening</a>
+<a id="14125" class="Keyword">import</a> <a id="14132" href="Definition.LogicalRelation.Weakening.Definition.html" class="Module">Definition.LogicalRelation.Weakening.Definition</a>
+<a id="14180" class="Keyword">import</a> <a id="14187" href="Definition.LogicalRelation.Hidden.html" class="Module">Definition.LogicalRelation.Hidden</a>
+<a id="14221" class="Keyword">import</a> <a id="14228" href="Definition.LogicalRelation.Hidden.Restricted.html" class="Module">Definition.LogicalRelation.Hidden.Restricted</a>
+
+<a id="14274" class="Comment">-- The logical relation for validity.</a>
+<a id="14312" class="Keyword">import</a> <a id="14319" href="Definition.LogicalRelation.Substitution.html" class="Module">Definition.LogicalRelation.Substitution</a>
+
+<a id="14360" class="Comment">-- The fundamental lemma of the logical relations.</a>
+<a id="14411" class="Keyword">import</a> <a id="14418" href="Definition.LogicalRelation.Substitution.Introductions.Var.html" class="Module">Definition.LogicalRelation.Substitution.Introductions.Var</a>
+<a id="14476" class="Keyword">import</a> <a id="14483" href="Definition.LogicalRelation.Substitution.Introductions.Level.html" class="Module">Definition.LogicalRelation.Substitution.Introductions.Level</a>
+<a id="14543" class="Keyword">import</a> <a id="14550" href="Definition.LogicalRelation.Substitution.Introductions.Universe.html" class="Module">Definition.LogicalRelation.Substitution.Introductions.Universe</a>
+<a id="14613" class="Keyword">import</a> <a id="14620" href="Definition.LogicalRelation.Substitution.Introductions.Definition.html" class="Module">Definition.LogicalRelation.Substitution.Introductions.Definition</a>
+<a id="14685" class="Keyword">import</a> <a id="14692" href="Definition.LogicalRelation.Substitution.Introductions.Empty.html" class="Module">Definition.LogicalRelation.Substitution.Introductions.Empty</a>
+<a id="14752" class="Keyword">import</a> <a id="14759" href="Definition.LogicalRelation.Substitution.Introductions.Emptyrec.html" class="Module">Definition.LogicalRelation.Substitution.Introductions.Emptyrec</a>
+<a id="14822" class="Keyword">import</a> <a id="14829" href="Definition.LogicalRelation.Substitution.Introductions.Unit.html" class="Module">Definition.LogicalRelation.Substitution.Introductions.Unit</a>
+<a id="14888" class="Keyword">import</a> <a id="14895" href="Definition.LogicalRelation.Substitution.Introductions.Lift.html" class="Module">Definition.LogicalRelation.Substitution.Introductions.Lift</a>
+<a id="14954" class="Keyword">import</a> <a id="14961" href="Definition.LogicalRelation.Substitution.Introductions.Nat.html" class="Module">Definition.LogicalRelation.Substitution.Introductions.Nat</a>
+<a id="15019" class="Keyword">import</a> <a id="15026" href="Definition.LogicalRelation.Substitution.Introductions.Pi-Sigma.html" class="Module">Definition.LogicalRelation.Substitution.Introductions.Pi-Sigma</a>
+<a id="15089" class="Keyword">import</a> <a id="15096" href="Definition.LogicalRelation.Substitution.Introductions.Pi.html" class="Module">Definition.LogicalRelation.Substitution.Introductions.Pi</a>
+<a id="15153" class="Keyword">import</a>
+  <a id="15162" href="Definition.LogicalRelation.Substitution.Introductions.Sigma.Strong.html" class="Module">Definition.LogicalRelation.Substitution.Introductions.Sigma.Strong</a>
+<a id="15229" class="Keyword">import</a> <a id="15236" href="Definition.LogicalRelation.Substitution.Introductions.Sigma.Weak.html" class="Module">Definition.LogicalRelation.Substitution.Introductions.Sigma.Weak</a>
+<a id="15301" class="Keyword">import</a> <a id="15308" href="Definition.LogicalRelation.Substitution.Introductions.Sigma.html" class="Module">Definition.LogicalRelation.Substitution.Introductions.Sigma</a>
+<a id="15368" class="Keyword">import</a> <a id="15375" href="Definition.LogicalRelation.Substitution.Introductions.Erased.html" class="Module">Definition.LogicalRelation.Substitution.Introductions.Erased</a>
+<a id="15436" class="Keyword">import</a> <a id="15443" href="Definition.LogicalRelation.Substitution.Introductions.Identity.html" class="Module">Definition.LogicalRelation.Substitution.Introductions.Identity</a>
+<a id="15506" class="Keyword">import</a> <a id="15513" href="Definition.LogicalRelation.Substitution.Introductions.Quotient.html" class="Module">Definition.LogicalRelation.Substitution.Introductions.Quotient</a>
+<a id="15576" class="Keyword">import</a> <a id="15583" href="Definition.LogicalRelation.Substitution.Introductions.html" class="Module">Definition.LogicalRelation.Substitution.Introductions</a>
+<a id="15637" class="Keyword">import</a> <a id="15644" href="Definition.LogicalRelation.Fundamental.html" class="Module">Definition.LogicalRelation.Fundamental</a>
+<a id="15683" class="Keyword">import</a> <a id="15690" href="Definition.LogicalRelation.Fundamental.Reducibility.Restricted.html" class="Module">Definition.LogicalRelation.Fundamental.Reducibility.Restricted</a>
+<a id="15753" class="Keyword">import</a> <a id="15760" href="Definition.LogicalRelation.Fundamental.Reducibility.html" class="Module">Definition.LogicalRelation.Fundamental.Reducibility</a>
+
+<a id="15813" class="Comment">-- Some consequences of the fundamental lemma.</a>
+<a id="15860" class="Keyword">import</a> <a id="15867" href="Definition.Typed.Consequences.Injectivity.html" class="Module">Definition.Typed.Consequences.Injectivity</a>
+<a id="15909" class="Keyword">import</a> <a id="15916" href="Definition.Typed.Consequences.Inequality.html" class="Module">Definition.Typed.Consequences.Inequality</a>
+<a id="15957" class="Keyword">import</a> <a id="15964" href="Definition.Typed.Consequences.Inversion.html" class="Module">Definition.Typed.Consequences.Inversion</a>
+<a id="16004" class="Keyword">import</a> <a id="16011" href="Definition.Typed.Consequences.Equality.html" class="Module">Definition.Typed.Consequences.Equality</a>
+<a id="16050" class="Keyword">import</a> <a id="16057" href="Definition.Typed.Consequences.Canonicity.html" class="Module">Definition.Typed.Consequences.Canonicity</a>
+<a id="16098" class="Keyword">import</a> <a id="16105" href="Definition.Typed.Consequences.Reduction.html" class="Module">Definition.Typed.Consequences.Reduction</a>
+<a id="16145" class="Keyword">import</a> <a id="16152" href="Definition.Typed.Consequences.Admissible.Pi.html" class="Module">Definition.Typed.Consequences.Admissible.Pi</a>
+<a id="16196" class="Keyword">import</a> <a id="16203" href="Definition.Typed.Consequences.Admissible.Sigma.html" class="Module">Definition.Typed.Consequences.Admissible.Sigma</a>
+<a id="16250" class="Keyword">import</a> <a id="16257" href="Definition.Typed.Consequences.Inversion.Erased.html" class="Module">Definition.Typed.Consequences.Inversion.Erased</a>
+<a id="16304" class="Keyword">import</a> <a id="16311" href="Definition.Typed.Consequences.Inversion.Erased.Eta.html" class="Module">Definition.Typed.Consequences.Inversion.Erased.Eta</a>
+<a id="16362" class="Keyword">import</a> <a id="16369" href="Definition.Typed.Consequences.Inversion.Erased.No-eta.html" class="Module">Definition.Typed.Consequences.Inversion.Erased.No-eta</a>
+<a id="16423" class="Keyword">import</a> <a id="16430" href="Definition.Typed.Consequences.NeTypeEq.html" class="Module">Definition.Typed.Consequences.NeTypeEq</a>
+<a id="16469" class="Keyword">import</a> <a id="16476" href="Definition.Typed.Consequences.Transparentisation.html" class="Module">Definition.Typed.Consequences.Transparentisation</a>
+<a id="16525" class="Keyword">import</a> <a id="16532" href="Definition.Typed.Consequences.Universe.html" class="Module">Definition.Typed.Consequences.Universe</a>
+<a id="16571" class="Keyword">import</a> <a id="16578" href="Graded.Derived.Unrestricted.Eta.Typed.html" class="Module">Graded.Derived.Unrestricted.Eta.Typed</a>
+
+<a id="16617" class="Comment">-- A simplified version of the logical relation for types</a>
+<a id="16675" class="Keyword">import</a> <a id="16682" href="Definition.LogicalRelation.Simplified.html" class="Module">Definition.LogicalRelation.Simplified</a>
+
+<a id="16721" class="Comment">-- Algorithmic equality.</a>
+<a id="16746" class="Keyword">import</a> <a id="16753" href="Definition.Conversion.html" class="Module">Definition.Conversion</a>
+<a id="16775" class="Keyword">import</a> <a id="16782" href="Definition.Conversion.Whnf.html" class="Module">Definition.Conversion.Whnf</a>
+<a id="16809" class="Keyword">import</a> <a id="16816" href="Definition.Conversion.Reduction.html" class="Module">Definition.Conversion.Reduction</a>
+<a id="16848" class="Keyword">import</a> <a id="16855" href="Definition.Conversion.Level.html" class="Module">Definition.Conversion.Level</a>
+<a id="16883" class="Keyword">import</a> <a id="16890" href="Definition.Conversion.Soundness.html" class="Module">Definition.Conversion.Soundness</a>
+<a id="16922" class="Keyword">import</a> <a id="16929" href="Definition.Conversion.Inversion.html" class="Module">Definition.Conversion.Inversion</a>
+<a id="16961" class="Keyword">import</a> <a id="16968" href="Definition.Conversion.Stability.html" class="Module">Definition.Conversion.Stability</a>
+<a id="17000" class="Keyword">import</a> <a id="17007" href="Definition.Conversion.Conversion.html" class="Module">Definition.Conversion.Conversion</a>
+<a id="17040" class="Keyword">import</a> <a id="17047" href="Definition.Conversion.Symmetry.html" class="Module">Definition.Conversion.Symmetry</a>
+<a id="17078" class="Keyword">import</a> <a id="17085" href="Definition.Conversion.Transitivity.html" class="Module">Definition.Conversion.Transitivity</a>
+<a id="17120" class="Keyword">import</a> <a id="17127" href="Definition.Conversion.Weakening.html" class="Module">Definition.Conversion.Weakening</a>
+<a id="17159" class="Keyword">import</a> <a id="17166" href="Definition.Conversion.Lift.html" class="Module">Definition.Conversion.Lift</a>
+<a id="17193" class="Keyword">import</a> <a id="17200" href="Definition.Conversion.Universe.html" class="Module">Definition.Conversion.Universe</a>
+<a id="17231" class="Keyword">import</a> <a id="17238" href="Definition.Conversion.Decidable.html" class="Module">Definition.Conversion.Decidable</a>
+<a id="17270" class="Keyword">import</a> <a id="17277" href="Definition.Conversion.EqRelInstance.html" class="Module">Definition.Conversion.EqRelInstance</a>
+<a id="17313" class="Keyword">import</a> <a id="17320" href="Definition.Conversion.Consequences.Completeness.html" class="Module">Definition.Conversion.Consequences.Completeness</a>
+<a id="17368" class="Keyword">import</a> <a id="17375" href="Definition.Conversion.Consequences.InverseUniv.html" class="Module">Definition.Conversion.Consequences.InverseUniv</a>
+<a id="17422" class="Keyword">import</a> <a id="17429" href="Definition.Conversion.Consequences.Var.html" class="Module">Definition.Conversion.Consequences.Var</a>
+<a id="17468" class="Keyword">import</a> <a id="17475" href="Definition.Untyped.Normal-form.html" class="Module">Definition.Untyped.Normal-form</a>
+<a id="17506" class="Keyword">import</a> <a id="17513" href="Definition.Typed.Eta-long-normal-form.html" class="Module">Definition.Typed.Eta-long-normal-form</a>
+<a id="17551" class="Keyword">import</a> <a id="17558" href="Definition.Conversion.FullReduction.html" class="Module">Definition.Conversion.FullReduction</a>
+
+<a id="17595" class="Comment">-- An &quot;internal&quot; type-checker.</a>
+<a id="17626" class="Keyword">import</a> <a id="17633" href="Definition.Typed.Decidable.Internal.Constraint.html" class="Module">Definition.Typed.Decidable.Internal.Constraint</a>
+<a id="17680" class="Keyword">import</a> <a id="17687" href="Definition.Typed.Decidable.Internal.Monad.html" class="Module">Definition.Typed.Decidable.Internal.Monad</a>
+<a id="17729" class="Keyword">import</a> <a id="17736" href="Definition.Typed.Decidable.Internal.Substitution.html" class="Module">Definition.Typed.Decidable.Internal.Substitution</a>
+<a id="17785" class="Keyword">import</a> <a id="17792" href="Definition.Typed.Decidable.Internal.Universe-level.html" class="Module">Definition.Typed.Decidable.Internal.Universe-level</a>
+<a id="17843" class="Keyword">import</a> <a id="17850" href="Definition.Typed.Decidable.Internal.Tests.html" class="Module">Definition.Typed.Decidable.Internal.Tests</a>
+<a id="17892" class="Keyword">import</a> <a id="17899" href="Definition.Typed.Decidable.Internal.Context.html" class="Module">Definition.Typed.Decidable.Internal.Context</a>
+<a id="17943" class="Keyword">import</a> <a id="17950" href="Definition.Typed.Decidable.Internal.html" class="Module">Definition.Typed.Decidable.Internal</a>
+<a id="17986" class="Keyword">import</a> <a id="17993" href="Definition.Typed.Decidable.Internal.Examples.html" class="Module">Definition.Typed.Decidable.Internal.Examples</a>
+
+<a id="18039" class="Comment">-- Some code that uses the internal type-checker.</a>
+<a id="18089" class="Keyword">import</a> <a id="18096" href="Definition.Typed.Consequences.Consistency.html" class="Module">Definition.Typed.Consequences.Consistency</a>
+<a id="18138" class="Keyword">import</a> <a id="18145" href="Definition.Typed.Consequences.Admissible.Erased.html" class="Module">Definition.Typed.Consequences.Admissible.Erased</a>
+<a id="18193" class="Keyword">import</a> <a id="18200" href="Definition.Typed.Consequences.Admissible.Identity.html" class="Module">Definition.Typed.Consequences.Admissible.Identity</a>
+<a id="18250" class="Keyword">import</a> <a id="18257" href="Definition.Typed.Consequences.Admissible.Bool.html" class="Module">Definition.Typed.Consequences.Admissible.Bool</a>
+<a id="18303" class="Keyword">import</a> <a id="18310" href="Definition.Typed.Consequences.Admissible.Bool.Erased.html" class="Module">Definition.Typed.Consequences.Admissible.Bool.Erased</a>
+<a id="18363" class="Keyword">import</a> <a id="18370" href="Definition.Typed.Consequences.Admissible.Bool.Nr.html" class="Module">Definition.Typed.Consequences.Admissible.Bool.Nr</a>
+<a id="18419" class="Keyword">import</a> <a id="18426" href="Definition.Typed.Consequences.Admissible.Bool.Greatest-lower-bound.html" class="Module">Definition.Typed.Consequences.Admissible.Bool.Greatest-lower-bound</a>
+<a id="18493" class="Keyword">import</a> <a id="18500" href="Definition.Typed.Consequences.Admissible.Vec.html" class="Module">Definition.Typed.Consequences.Admissible.Vec</a>
+<a id="18545" class="Keyword">import</a> <a id="18552" href="Definition.Typed.Consequences.Admissible.List.html" class="Module">Definition.Typed.Consequences.Admissible.List</a>
+<a id="18598" class="Keyword">import</a> <a id="18605" href="Definition.Typed.Consequences.Admissible.Sum.html" class="Module">Definition.Typed.Consequences.Admissible.Sum</a>
+<a id="18650" class="Keyword">import</a> <a id="18657" href="Definition.Typed.Consequences.Admissible.html" class="Module">Definition.Typed.Consequences.Admissible</a>
+
+<a id="18699" class="Comment">-- Bidirectional typechecking.</a>
+<a id="18730" class="Keyword">import</a> <a id="18737" href="Definition.Typechecking.html" class="Module">Definition.Typechecking</a>
+<a id="18761" class="Keyword">import</a> <a id="18768" href="Definition.Typechecking.Deterministic.html" class="Module">Definition.Typechecking.Deterministic</a>
+<a id="18806" class="Keyword">import</a> <a id="18813" href="Definition.Typechecking.Soundness.html" class="Module">Definition.Typechecking.Soundness</a>
+<a id="18847" class="Keyword">import</a> <a id="18854" href="Definition.Typechecking.Completeness.html" class="Module">Definition.Typechecking.Completeness</a>
+
+<a id="18892" class="Comment">-- Decidability of typing (given certain assumptions).</a>
+<a id="18947" class="Keyword">import</a> <a id="18954" href="Definition.Typed.Decidable.Equality.html" class="Module">Definition.Typed.Decidable.Equality</a>
+<a id="18990" class="Keyword">import</a> <a id="18997" href="Definition.Typed.Decidable.Reduction.html" class="Module">Definition.Typed.Decidable.Reduction</a>
+<a id="19034" class="Keyword">import</a> <a id="19041" href="Definition.Typechecking.Decidable.html" class="Module">Definition.Typechecking.Decidable</a>
+<a id="19075" class="Keyword">import</a> <a id="19082" href="Definition.Typed.Decidable.html" class="Module">Definition.Typed.Decidable</a>
+
+<a id="19110" class="Comment">------------------------------------------------------------------------</a>
+<a id="19183" class="Comment">-- Decidability of usage (given certain assumptions)</a>
+
+<a id="19237" class="Keyword">import</a> <a id="19244" href="Graded.Usage.Decidable.html" class="Module">Graded.Usage.Decidable</a>
+<a id="19267" class="Keyword">import</a> <a id="19274" href="Graded.Substitution.Decidable.html" class="Module">Graded.Substitution.Decidable</a>
+
+<a id="19305" class="Comment">------------------------------------------------------------------------</a>
+<a id="19378" class="Comment">-- A combination of typing and usage</a>
+
+<a id="19416" class="Comment">-- A combination of typing and usage for the erasure modality with</a>
+<a id="19483" class="Comment">-- modes.</a>
+
+<a id="19494" class="Keyword">import</a> <a id="19501" href="Graded.Modality.Instances.Erasure.Combined.html" class="Module">Graded.Modality.Instances.Erasure.Combined</a>
+<a id="19544" class="Keyword">import</a> <a id="19551" href="Graded.Modality.Instances.Erasure.Combined.Properties.html" class="Module">Graded.Modality.Instances.Erasure.Combined.Properties</a>
+<a id="19605" class="Keyword">import</a> <a id="19612" href="Graded.Modality.Instances.Erasure.Combined.Equivalent.html" class="Module">Graded.Modality.Instances.Erasure.Combined.Equivalent</a>
+<a id="19666" class="Keyword">import</a> <a id="19673" href="Graded.Modality.Instances.Erasure.Combined.Erased.html" class="Module">Graded.Modality.Instances.Erasure.Combined.Erased</a>
+
+<a id="19724" class="Comment">------------------------------------------------------------------------</a>
+<a id="19797" class="Comment">-- Some examples related to some modality instances</a>
+
+<a id="19850" class="Keyword">import</a> <a id="19857" href="Graded.Modality.Instances.Affine.Examples.Bad.Nr.html" class="Module">Graded.Modality.Instances.Affine.Examples.Bad.Nr</a>
+<a id="19906" class="Keyword">import</a> <a id="19913" href="Graded.Modality.Instances.Affine.Examples.Bad.No-nr.html" class="Module">Graded.Modality.Instances.Affine.Examples.Bad.No-nr</a>
+<a id="19965" class="Keyword">import</a> <a id="19972" href="Graded.Modality.Instances.Affine.Examples.Good.Nr.html" class="Module">Graded.Modality.Instances.Affine.Examples.Good.Nr</a>
+<a id="20022" class="Keyword">import</a> <a id="20029" href="Graded.Modality.Instances.Affine.Examples.Good.Greatest-lower-bound.html" class="Module">Graded.Modality.Instances.Affine.Examples.Good.Greatest-lower-bound</a>
+<a id="20097" class="Keyword">import</a> <a id="20104" href="Graded.Modality.Instances.Linear-or-affine.Examples.Bad.Nr.html" class="Module">Graded.Modality.Instances.Linear-or-affine.Examples.Bad.Nr</a>
+<a id="20163" class="Keyword">import</a> <a id="20170" href="Graded.Modality.Instances.Linear-or-affine.Examples.Bad.No-nr.html" class="Module">Graded.Modality.Instances.Linear-or-affine.Examples.Bad.No-nr</a>
+<a id="20232" class="Keyword">import</a> <a id="20239" href="Graded.Modality.Instances.Linear-or-affine.Examples.Good.Nr.html" class="Module">Graded.Modality.Instances.Linear-or-affine.Examples.Good.Nr</a>
+<a id="20299" class="Keyword">import</a> <a id="20306" href="Graded.Modality.Instances.Linear-or-affine.Examples.Good.Greatest-lower-bound.html" class="Module">Graded.Modality.Instances.Linear-or-affine.Examples.Good.Greatest-lower-bound</a>
+<a id="20384" class="Keyword">import</a> <a id="20391" href="Graded.Modality.Instances.Linearity.Examples.Bad.Nr.html" class="Module">Graded.Modality.Instances.Linearity.Examples.Bad.Nr</a>
+<a id="20443" class="Keyword">import</a> <a id="20450" href="Graded.Modality.Instances.Linearity.Examples.Bad.No-nr.html" class="Module">Graded.Modality.Instances.Linearity.Examples.Bad.No-nr</a>
+<a id="20505" class="Keyword">import</a> <a id="20512" href="Graded.Modality.Instances.Linearity.Examples.Good.Nr.html" class="Module">Graded.Modality.Instances.Linearity.Examples.Good.Nr</a>
+<a id="20565" class="Keyword">import</a> <a id="20572" href="Graded.Modality.Instances.Linearity.Examples.Good.Greatest-lower-bound.html" class="Module">Graded.Modality.Instances.Linearity.Examples.Good.Greatest-lower-bound</a>
+<a id="20643" class="Keyword">import</a> <a id="20650" href="Graded.Modality.Instances.Nat-plus-infinity.Examples.html" class="Module">Graded.Modality.Instances.Nat-plus-infinity.Examples</a>
+
+<a id="20704" class="Comment">------------------------------------------------------------------------</a>
+<a id="20777" class="Comment">-- Subject reduction for modalities</a>
+
+<a id="20814" class="Keyword">import</a> <a id="20821" href="Graded.Reduction.html" class="Module">Graded.Reduction</a>
+<a id="20838" class="Keyword">import</a> <a id="20845" href="Graded.Reduction.Zero-one.html" class="Module">Graded.Reduction.Zero-one</a>
+<a id="20871" class="Keyword">import</a> <a id="20878" href="Graded.Reduction.Necessary.html" class="Module">Graded.Reduction.Necessary</a>
+<a id="20905" class="Keyword">import</a> <a id="20912" href="Graded.FullReduction.html" class="Module">Graded.FullReduction</a>
+
+<a id="20934" class="Comment">------------------------------------------------------------------------</a>
+<a id="21007" class="Comment">-- Extended modalities</a>
+
+<a id="21031" class="Keyword">import</a> <a id="21038" href="Graded.Modality.Extended.html" class="Module">Graded.Modality.Extended</a>
+<a id="21063" class="Keyword">import</a> <a id="21070" href="Graded.Modality.Extended.K-allowed.html" class="Module">Graded.Modality.Extended.K-allowed</a>
+<a id="21105" class="Keyword">import</a> <a id="21112" href="Graded.Modality.Extended.K-not-allowed.Erased-matches.html" class="Module">Graded.Modality.Extended.K-not-allowed.Erased-matches</a>
+<a id="21166" class="Keyword">import</a> <a id="21173" href="Graded.Modality.Extended.K-not-allowed.Some-erased-matches.html" class="Module">Graded.Modality.Extended.K-not-allowed.Some-erased-matches</a>
+<a id="21232" class="Keyword">import</a> <a id="21239" href="Graded.Modality.Extended.K-not-allowed.Only-some-erased-matches.html" class="Module">Graded.Modality.Extended.K-not-allowed.Only-some-erased-matches</a>
+<a id="21303" class="Keyword">import</a>
+  <a id="21312" href="Graded.Modality.Extended.K-not-allowed.Only-some-erased-matches.Quotients.html" class="Module">Graded.Modality.Extended.K-not-allowed.Only-some-erased-matches.Quotients</a>
+<a id="21386" class="Keyword">import</a> <a id="21393" href="Graded.Modality.Extended.K-not-allowed.No-erased-matches.html" class="Module">Graded.Modality.Extended.K-not-allowed.No-erased-matches</a>
+
+<a id="21451" class="Comment">------------------------------------------------------------------------</a>
+<a id="21524" class="Comment">-- A case study: erasure</a>
+
+<a id="21550" class="Comment">-- The target language.</a>
+<a id="21574" class="Keyword">import</a> <a id="21581" href="Graded.Erasure.Target.html" class="Module">Graded.Erasure.Target</a>
+<a id="21603" class="Keyword">import</a> <a id="21610" href="Graded.Erasure.Target.Properties.Weakening.html" class="Module">Graded.Erasure.Target.Properties.Weakening</a>
+<a id="21653" class="Keyword">import</a> <a id="21660" href="Graded.Erasure.Target.Properties.Substitution.html" class="Module">Graded.Erasure.Target.Properties.Substitution</a>
+<a id="21706" class="Keyword">import</a> <a id="21713" href="Graded.Erasure.Target.Properties.Reduction.html" class="Module">Graded.Erasure.Target.Properties.Reduction</a>
+<a id="21756" class="Keyword">import</a> <a id="21763" href="Graded.Erasure.Target.Properties.html" class="Module">Graded.Erasure.Target.Properties</a>
+<a id="21796" class="Keyword">import</a> <a id="21803" href="Graded.Erasure.Target.Reasoning.html" class="Module">Graded.Erasure.Target.Reasoning</a>
+<a id="21835" class="Keyword">import</a> <a id="21842" href="Graded.Erasure.Target.Non-terminating.html" class="Module">Graded.Erasure.Target.Non-terminating</a>
+
+<a id="21881" class="Comment">-- Extraction.</a>
+<a id="21896" class="Keyword">import</a> <a id="21903" href="Graded.Erasure.Extraction.html" class="Module">Graded.Erasure.Extraction</a>
+<a id="21929" class="Keyword">import</a> <a id="21936" href="Graded.Erasure.Extraction.Properties.html" class="Module">Graded.Erasure.Extraction.Properties</a>
+<a id="21973" class="Keyword">import</a> <a id="21980" href="Graded.Erasure.Extraction.Properties.Usage.html" class="Module">Graded.Erasure.Extraction.Properties.Usage</a>
+<a id="22023" class="Keyword">import</a> <a id="22030" href="Graded.Erasure.Extraction.Non-terminating.html" class="Module">Graded.Erasure.Extraction.Non-terminating</a>
+
+<a id="22073" class="Comment">-- The logical relation for erasure.</a>
+<a id="22110" class="Keyword">import</a> <a id="22117" href="Graded.Erasure.LogicalRelation.Assumptions.html" class="Module">Graded.Erasure.LogicalRelation.Assumptions</a>
+<a id="22160" class="Keyword">import</a> <a id="22167" href="Graded.Erasure.LogicalRelation.Assumptions.Reasoning.html" class="Module">Graded.Erasure.LogicalRelation.Assumptions.Reasoning</a>
+<a id="22220" class="Keyword">import</a> <a id="22227" href="Graded.Erasure.LogicalRelation.html" class="Module">Graded.Erasure.LogicalRelation</a>
+<a id="22258" class="Keyword">import</a> <a id="22265" href="Graded.Erasure.LogicalRelation.Conversion.html" class="Module">Graded.Erasure.LogicalRelation.Conversion</a>
+<a id="22307" class="Keyword">import</a> <a id="22314" href="Graded.Erasure.LogicalRelation.Irrelevance.html" class="Module">Graded.Erasure.LogicalRelation.Irrelevance</a>
+<a id="22357" class="Keyword">import</a> <a id="22364" href="Graded.Erasure.LogicalRelation.Reduction.html" class="Module">Graded.Erasure.LogicalRelation.Reduction</a>
+<a id="22405" class="Keyword">import</a> <a id="22412" href="Graded.Erasure.LogicalRelation.Hidden.html" class="Module">Graded.Erasure.LogicalRelation.Hidden</a>
+<a id="22450" class="Keyword">import</a> <a id="22457" href="Graded.Erasure.LogicalRelation.Value.html" class="Module">Graded.Erasure.LogicalRelation.Value</a>
+
+<a id="22495" class="Comment">-- The fundamental lemma of the logical relation for erasure.</a>
+<a id="22557" class="Keyword">import</a> <a id="22564" href="Graded.Erasure.LogicalRelation.Fundamental.Level.html" class="Module">Graded.Erasure.LogicalRelation.Fundamental.Level</a>
+<a id="22613" class="Keyword">import</a> <a id="22620" href="Graded.Erasure.LogicalRelation.Fundamental.Lift.html" class="Module">Graded.Erasure.LogicalRelation.Fundamental.Lift</a>
+<a id="22668" class="Keyword">import</a> <a id="22675" href="Graded.Erasure.LogicalRelation.Fundamental.Empty.html" class="Module">Graded.Erasure.LogicalRelation.Fundamental.Empty</a>
+<a id="22724" class="Keyword">import</a> <a id="22731" href="Graded.Erasure.LogicalRelation.Fundamental.Nat.html" class="Module">Graded.Erasure.LogicalRelation.Fundamental.Nat</a>
+<a id="22778" class="Keyword">import</a> <a id="22785" href="Graded.Erasure.LogicalRelation.Fundamental.Pi-Sigma.html" class="Module">Graded.Erasure.LogicalRelation.Fundamental.Pi-Sigma</a>
+<a id="22837" class="Keyword">import</a> <a id="22844" href="Graded.Erasure.LogicalRelation.Fundamental.Unit.html" class="Module">Graded.Erasure.LogicalRelation.Fundamental.Unit</a>
+<a id="22892" class="Keyword">import</a> <a id="22899" href="Graded.Erasure.LogicalRelation.Fundamental.Identity.html" class="Module">Graded.Erasure.LogicalRelation.Fundamental.Identity</a>
+<a id="22951" class="Keyword">import</a> <a id="22958" href="Graded.Erasure.LogicalRelation.Fundamental.Quotient.html" class="Module">Graded.Erasure.LogicalRelation.Fundamental.Quotient</a>
+<a id="23010" class="Keyword">import</a> <a id="23017" href="Graded.Erasure.LogicalRelation.Fundamental.Universe.html" class="Module">Graded.Erasure.LogicalRelation.Fundamental.Universe</a>
+<a id="23069" class="Keyword">import</a> <a id="23076" href="Graded.Erasure.LogicalRelation.Fundamental.Assumptions.html" class="Module">Graded.Erasure.LogicalRelation.Fundamental.Assumptions</a>
+<a id="23131" class="Keyword">import</a> <a id="23138" href="Graded.Erasure.LogicalRelation.Fundamental.html" class="Module">Graded.Erasure.LogicalRelation.Fundamental</a>
+
+<a id="23182" class="Comment">-- Soundness of extraction.</a>
+<a id="23210" class="Keyword">import</a> <a id="23217" href="Graded.Erasure.SucRed.html" class="Module">Graded.Erasure.SucRed</a>
+<a id="23239" class="Keyword">import</a> <a id="23246" href="Graded.Erasure.Consequences.Soundness.html" class="Module">Graded.Erasure.Consequences.Soundness</a>
+<a id="23284" class="Keyword">import</a> <a id="23291" href="Graded.Erasure.Consequences.Soundness.Erased-matches.html" class="Module">Graded.Erasure.Consequences.Soundness.Erased-matches</a>
+<a id="23344" class="Keyword">import</a> <a id="23351" href="Graded.Erasure.LogicalRelation.Fundamental.Counterexample.html" class="Module">Graded.Erasure.LogicalRelation.Fundamental.Counterexample</a>
+
+<a id="23410" class="Comment">-- Some consequences of the fundamental lemma.</a>
+<a id="23457" class="Keyword">import</a> <a id="23464" href="Graded.Erasure.Consequences.Non-interference.html" class="Module">Graded.Erasure.Consequences.Non-interference</a>
+<a id="23509" class="Keyword">import</a> <a id="23516" href="Graded.Erasure.Consequences.Identity.html" class="Module">Graded.Erasure.Consequences.Identity</a>
+<a id="23553" class="Keyword">import</a> <a id="23560" href="Graded.Erasure.Consequences.Resurrectable.html" class="Module">Graded.Erasure.Consequences.Resurrectable</a>
+
+<a id="23603" class="Comment">-- Some examples related to the erasure modality and extraction.</a>
+<a id="23668" class="Keyword">import</a> <a id="23675" href="Graded.Erasure.Examples.html" class="Module">Graded.Erasure.Examples</a>
+
+<a id="23700" class="Comment">------------------------------------------------------------------------</a>
+<a id="23773" class="Comment">-- A result related to neutral terms and usage</a>
+
+<a id="23821" class="Keyword">import</a> <a id="23828" href="Graded.Neutral.html" class="Module">Graded.Neutral</a>
+
+<a id="23844" class="Comment">------------------------------------------------------------------------</a>
+<a id="23917" class="Comment">-- Some discussion of under what circumstances a []-cong combinator</a>
+<a id="23985" class="Comment">-- can be defined</a>
+
+<a id="24004" class="Keyword">import</a> <a id="24011" href="Graded.Has-box-cong.html" class="Module">Graded.Has-box-cong</a>
+<a id="24031" class="Keyword">import</a> <a id="24038" href="Graded.Has-box-cong.Lemmas.html" class="Module">Graded.Has-box-cong.Lemmas</a>
+<a id="24065" class="Keyword">import</a> <a id="24072" href="Graded.Has-box-cong.Equivalent.For-level.html" class="Module">Graded.Has-box-cong.Equivalent.For-level</a>
+<a id="24113" class="Keyword">import</a> <a id="24120" href="Graded.Has-box-cong.Equivalent.html" class="Module">Graded.Has-box-cong.Equivalent</a>
+<a id="24151" class="Keyword">import</a> <a id="24158" href="Graded.Has-box-cong.Definable.J.html" class="Module">Graded.Has-box-cong.Definable.J</a>
+<a id="24190" class="Keyword">import</a> <a id="24197" href="Graded.Has-box-cong.Definable.html" class="Module">Graded.Has-box-cong.Definable</a>
+<a id="24227" class="Keyword">import</a> <a id="24234" href="Graded.Modify-box-cong-or-J.Configuration.html" class="Module">Graded.Modify-box-cong-or-J.Configuration</a>
+<a id="24276" class="Keyword">import</a> <a id="24283" href="Graded.Modify-box-cong-or-J.html" class="Module">Graded.Modify-box-cong-or-J</a>
+
+<a id="24312" class="Comment">------------------------------------------------------------------------</a>
+<a id="24385" class="Comment">-- Soundness of extraction via extended type theories</a>
+
+<a id="24440" class="Keyword">import</a> <a id="24447" href="Graded.Erasure.Consequences.Soundness.Extended-type-theory.html" class="Module">Graded.Erasure.Consequences.Soundness.Extended-type-theory</a>
+
+<a id="24507" class="Comment">------------------------------------------------------------------------</a>
+<a id="24580" class="Comment">-- A resource aware abstract machine</a>
+
+<a id="24618" class="Comment">-- The abstract machine</a>
+<a id="24642" class="Keyword">import</a> <a id="24649" href="Graded.Heap.Untyped.html" class="Module">Graded.Heap.Untyped</a>
+<a id="24669" class="Keyword">import</a> <a id="24676" href="Graded.Heap.Untyped.Properties.html" class="Module">Graded.Heap.Untyped.Properties</a>
+<a id="24707" class="Keyword">import</a> <a id="24714" href="Graded.Heap.Reduction.html" class="Module">Graded.Heap.Reduction</a>
+<a id="24736" class="Keyword">import</a> <a id="24743" href="Graded.Heap.Reduction.Inversion.html" class="Module">Graded.Heap.Reduction.Inversion</a>
+<a id="24775" class="Keyword">import</a> <a id="24782" href="Graded.Heap.Reduction.Properties.html" class="Module">Graded.Heap.Reduction.Properties</a>
+<a id="24815" class="Keyword">import</a> <a id="24822" href="Graded.Heap.Reduction.Reasoning.html" class="Module">Graded.Heap.Reduction.Reasoning</a>
+
+<a id="24855" class="Comment">-- Typing for the abstract machine</a>
+<a id="24890" class="Keyword">import</a> <a id="24897" href="Graded.Heap.Typed.html" class="Module">Graded.Heap.Typed</a>
+<a id="24915" class="Keyword">import</a> <a id="24922" href="Graded.Heap.Typed.Substitution.html" class="Module">Graded.Heap.Typed.Substitution</a>
+<a id="24953" class="Keyword">import</a> <a id="24960" href="Graded.Heap.Typed.Weakening.html" class="Module">Graded.Heap.Typed.Weakening</a>
+<a id="24988" class="Keyword">import</a> <a id="24995" href="Graded.Heap.Typed.Inversion.html" class="Module">Graded.Heap.Typed.Inversion</a>
+<a id="25023" class="Keyword">import</a> <a id="25030" href="Graded.Heap.Typed.Properties.html" class="Module">Graded.Heap.Typed.Properties</a>
+<a id="25059" class="Keyword">import</a> <a id="25066" href="Graded.Heap.Typed.Reduction.html" class="Module">Graded.Heap.Typed.Reduction</a>
+
+<a id="25095" class="Comment">-- Usage for the abstract machine</a>
+<a id="25129" class="Keyword">import</a> <a id="25136" href="Graded.Heap.Usage.html" class="Module">Graded.Heap.Usage</a>
+<a id="25154" class="Keyword">import</a> <a id="25161" href="Graded.Heap.Usage.Inversion.html" class="Module">Graded.Heap.Usage.Inversion</a>
+<a id="25189" class="Keyword">import</a> <a id="25196" href="Graded.Heap.Usage.Weakening.html" class="Module">Graded.Heap.Usage.Weakening</a>
+<a id="25224" class="Keyword">import</a> <a id="25231" href="Graded.Heap.Usage.Properties.html" class="Module">Graded.Heap.Usage.Properties</a>
+<a id="25260" class="Keyword">import</a> <a id="25267" href="Graded.Heap.Usage.Properties.Zero-one.html" class="Module">Graded.Heap.Usage.Properties.Zero-one</a>
+<a id="25305" class="Keyword">import</a> <a id="25312" href="Graded.Heap.Usage.Reduction.html" class="Module">Graded.Heap.Usage.Reduction</a>
+<a id="25340" class="Keyword">import</a> <a id="25347" href="Graded.Heap.Usage.Reduction.Zero-one.html" class="Module">Graded.Heap.Usage.Reduction.Zero-one</a>
+
+<a id="25385" class="Comment">-- Assumptions used to prove some properties of the abstract machine</a>
+<a id="25454" class="Keyword">import</a> <a id="25461" href="Graded.Heap.Assumptions.html" class="Module">Graded.Heap.Assumptions</a>
+
+<a id="25486" class="Comment">-- Other properties of the abstract machine</a>
+<a id="25530" class="Keyword">import</a> <a id="25537" href="Graded.Heap.Normalization.html" class="Module">Graded.Heap.Normalization</a>
+<a id="25563" class="Keyword">import</a> <a id="25570" href="Graded.Heap.Bisimilarity.html" class="Module">Graded.Heap.Bisimilarity</a>
+<a id="25595" class="Keyword">import</a> <a id="25602" href="Graded.Heap.Termination.html" class="Module">Graded.Heap.Termination</a>
+<a id="25626" class="Keyword">import</a> <a id="25633" href="Graded.Heap.Termination.Zero-one.html" class="Module">Graded.Heap.Termination.Zero-one</a>
+
+<a id="25667" class="Comment">-- Resource correctness of the abstract machine</a>
+<a id="25715" class="Keyword">import</a> <a id="25722" href="Graded.Heap.Soundness.html" class="Module">Graded.Heap.Soundness</a>
+<a id="25744" class="Keyword">import</a> <a id="25751" href="Graded.Heap.Soundness.Counterexample.html" class="Module">Graded.Heap.Soundness.Counterexample</a>
+
+<a id="25789" class="Comment">-- A non-interference property stated using the abstract machine</a>
+<a id="25854" class="Keyword">import</a> <a id="25861" href="Graded.Heap.Non-interference.html" class="Module">Graded.Heap.Non-interference</a>
+<a id="25890" class="Keyword">import</a> <a id="25897" href="Graded.Heap.Non-interference.Examples.html" class="Module">Graded.Heap.Non-interference.Examples</a>
+
+<a id="25936" class="Comment">-- A combined resource correctness and non-interference property</a>
+<a id="26001" class="Keyword">import</a> <a id="26008" href="Graded.Heap.Product.html" class="Module">Graded.Heap.Product</a>
+
+<a id="26029" class="Comment">-- Examples related to the abstract machine</a>
+<a id="26073" class="Keyword">import</a> <a id="26080" href="Graded.Heap.Examples.html" class="Module">Graded.Heap.Examples</a>
+<a id="26101" class="Keyword">import</a> <a id="26108" href="Graded.Heap.Examples.Linearity.html" class="Module">Graded.Heap.Examples.Linearity</a>
+
+<a id="26140" class="Comment">------------------------------------------------------------------------</a>
+<a id="26213" class="Comment">-- Some applications</a>
+
+<a id="26235" class="Comment">-- An application: consistent negative axioms preserve canonicity.</a>
+<a id="26302" class="Keyword">import</a> <a id="26309" href="Application.NegativeAxioms.NegativeType.html" class="Module">Application.NegativeAxioms.NegativeType</a>
+<a id="26349" class="Keyword">import</a> <a id="26356" href="Application.NegativeAxioms.NegativeContext.html" class="Module">Application.NegativeAxioms.NegativeContext</a>
+<a id="26399" class="Keyword">import</a> <a id="26406" href="Application.NegativeAxioms.Canonicity.html" class="Module">Application.NegativeAxioms.Canonicity</a>
+
+<a id="26445" class="Comment">-- An application: consistent negative or erased axioms preserve</a>
+<a id="26510" class="Comment">-- canonicity (if erased matches are not allowed).</a>
+<a id="26561" class="Keyword">import</a> <a id="26568" href="Application.NegativeOrErasedAxioms.NegativeOrErasedType.html" class="Module">Application.NegativeOrErasedAxioms.NegativeOrErasedType</a>
+<a id="26624" class="Keyword">import</a> <a id="26631" href="Application.NegativeOrErasedAxioms.NegativeOrErasedContext.html" class="Module">Application.NegativeOrErasedAxioms.NegativeOrErasedContext</a>
+<a id="26690" class="Keyword">import</a> <a id="26697" href="Application.NegativeOrErasedAxioms.Canonicity.html" class="Module">Application.NegativeOrErasedAxioms.Canonicity</a>
+<a id="26743" class="Keyword">import</a> <a id="26750" href="Application.NegativeOrErasedAxioms.Canonicity.ErasedMatches.html" class="Module">Application.NegativeOrErasedAxioms.Canonicity.ErasedMatches</a>
+
+<a id="26811" class="Comment">------------------------------------------------------------------------</a>
+<a id="26884" class="Comment">-- Pointers to code related to the paper &quot;On Two-Sided Graded Type</a>
+<a id="26951" class="Comment">-- Theory&quot;</a>
+
+<a id="26963" class="Keyword">import</a> <a id="26970" href="README.html" class="Module">README</a>
+</pre></body></html>
