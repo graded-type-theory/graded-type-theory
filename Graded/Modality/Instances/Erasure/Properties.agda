@@ -17,6 +17,8 @@ open import Graded.Context.Properties ErasureModality as C
   public
   hiding (+ᶜ-decreasingˡ; +ᶜ-decreasingʳ)
 open import Graded.Mode.Instances.Zero-one.Variant ErasureModality
+import Graded.Usage
+import Graded.Usage.Inversion
 
 open import Graded.Modality.Properties ErasureModality as P
   public
@@ -742,5 +744,24 @@ module Zero-one {𝟘ᵐ-allowed : Bool} where
         (inj₂ (_ , 𝟘ᵐ-ok , _)) → 𝟘ᵐ-ok
     where
     open Full-reduction-assumptions _ as
+
+  opaque
+
+    -- The identity function taking a 𝟘-labeled argument is not well-resourced.
+
+    ¬▸id⁰ :
+      let open Graded.Usage C in
+      (γ : Conₘ n) → ¬ γ ▸[ 𝟙ᵐ ] lam 𝟘 (var x0)
+    ¬▸id⁰ {C} _ ▸t =
+      let open Graded.Usage.Inversion C
+          invUsageLam ▸x _ = inv-usage-lam ▸t
+          open ≤-reasoning
+      in  case begin
+            𝟘          ≈˘⟨ EM.·-identityˡ _ ⟩
+            ω · 𝟘      ≈˘⟨ EM.·-congʳ ⌜𝟙ᵐ⌝ ⟩
+            ⌜ 𝟙ᵐ ⌝ · 𝟘 ≤⟨ headₘ-monotone (inv-usage-var ▸x) ⟩
+            ⌜ 𝟙ᵐ ⌝     ≈⟨ ⌜𝟙ᵐ⌝ ⟩
+            ω          ∎
+          of λ ()
 
 open Zero-one public
