@@ -1,0 +1,1048 @@
+<!DOCTYPE HTML>
+<html><head><meta charset="utf-8"><title>README</title><link rel="stylesheet" href="Agda.css"></head><body><pre class="Agda"><a id="1" class="Comment">------------------------------------------------------------------------</a>
+<a id="74" class="Comment">-- Code related to the paper &quot;A graded modal dependent type theory with</a>
+<a id="146" class="Comment">-- erasure, formalized&quot; by Andreas Abel, Nils Anders Danielsson and</a>
+<a id="214" class="Comment">-- Oskar Eriksson.</a>
+<a id="233" class="Comment">------------------------------------------------------------------------</a>
+
+<a id="307" class="Comment">-- Note that Naïm Camille Favier, Eve Geng, Gaëtan Gilbert, Ondřej</a>
+<a id="374" class="Comment">-- Kubánek, Wojciech Nawrocki, Joakim Öhman and Andrea Vezzosi have</a>
+<a id="442" class="Comment">-- also contributed to the code, and some changes to the code were</a>
+<a id="509" class="Comment">-- made after feedback from anonymous reviewers.</a>
+<a id="558" class="Comment">--</a>
+<a id="561" class="Comment">-- The code also depends on some libraries:</a>
+<a id="605" class="Comment">--</a>
+<a id="608" class="Comment">-- * Agda&#39;s standard library, version 2.4.1.</a>
+<a id="653" class="Comment">-- * The builtin modules that are shipped with Agda 2.9.0.</a>
+<a id="712" class="Comment">--</a>
+<a id="715" class="Comment">-- When HTML code is generated from this file code is also generated</a>
+<a id="784" class="Comment">-- for the two libraries above, so URLs for their licences are</a>
+<a id="847" class="Comment">-- included here. At the time of writing the licence texts can be</a>
+<a id="913" class="Comment">-- found at the following URLs:</a>
+<a id="945" class="Comment">--</a>
+<a id="948" class="Comment">-- * https://github.com/agda/agda-stdlib/blob/v2.4.1/LICENCE</a>
+<a id="1009" class="Comment">-- * https://github.com/agda/agda/blob/v2.9.0/LICENSE</a>
+
+<a id="1064" class="Keyword">module</a> <a id="1071" href="README.html" class="Module">README</a> <a id="1078" class="Keyword">where</a>
+
+<a id="1085" class="Keyword">import</a> <a id="1092" href="Configuration-types.html" class="Module">Configuration-types</a>
+<a id="1112" class="Keyword">import</a> <a id="1119" href="Configuration-types.Configuration.Zero-one.html" class="Module">Configuration-types.Configuration.Zero-one</a>
+<a id="1162" class="Keyword">import</a> <a id="1169" href="Configuration-types.Natrec.html" class="Module">Configuration-types.Natrec</a>
+
+<a id="1197" class="Keyword">import</a> <a id="1204" href="Definition.LogicalRelation.Simplified.html" class="Module">Definition.LogicalRelation.Simplified</a>
+<a id="1242" class="Keyword">import</a> <a id="1249" href="Definition.Typed.html" class="Module">Definition.Typed</a>
+<a id="1266" class="Keyword">import</a> <a id="1273" href="Definition.Typed.Consequences.Admissible.Sigma.html" class="Module">Definition.Typed.Consequences.Admissible.Sigma</a>
+<a id="1320" class="Keyword">import</a> <a id="1327" href="Definition.Typed.Consequences.Canonicity.html" class="Module">Definition.Typed.Consequences.Canonicity</a>
+<a id="1368" class="Keyword">import</a> <a id="1375" href="Definition.Typed.Consequences.Reduction.html" class="Module">Definition.Typed.Consequences.Reduction</a>
+<a id="1415" class="Keyword">import</a> <a id="1422" href="Definition.Typed.Decidable.html" class="Module">Definition.Typed.Decidable</a>
+<a id="1449" class="Keyword">import</a> <a id="1456" href="Definition.Typed.Decidable.Equality.html" class="Module">Definition.Typed.Decidable.Equality</a>
+<a id="1492" class="Keyword">import</a> <a id="1499" href="Definition.Typed.Eta-long-normal-form.html" class="Module">Definition.Typed.Eta-long-normal-form</a>
+<a id="1537" class="Keyword">import</a> <a id="1544" href="Definition.Typed.Inversion.html" class="Module">Definition.Typed.Inversion</a>
+<a id="1571" class="Keyword">import</a> <a id="1578" href="Definition.Typed.Properties.html" class="Module">Definition.Typed.Properties</a>
+<a id="1606" class="Keyword">import</a> <a id="1613" href="Definition.Typed.Substitution.html" class="Module">Definition.Typed.Substitution</a>
+<a id="1643" class="Keyword">import</a> <a id="1650" href="Definition.Untyped.html" class="Module">Definition.Untyped</a>
+<a id="1669" class="Keyword">import</a> <a id="1676" href="Definition.Untyped.Empty.html" class="Module">Definition.Untyped.Empty</a>
+<a id="1701" class="Keyword">import</a> <a id="1708" href="Definition.Untyped.Nat.html" class="Module">Definition.Untyped.Nat</a>
+<a id="1731" class="Keyword">import</a> <a id="1738" href="Definition.Untyped.Sigma.html" class="Module">Definition.Untyped.Sigma</a>
+
+<a id="1764" class="Keyword">import</a> <a id="1771" href="Graded.Context.html" class="Module">Graded.Context</a>
+<a id="1786" class="Keyword">import</a> <a id="1793" href="Graded.Context.Properties.html" class="Module">Graded.Context.Properties</a>
+<a id="1819" class="Keyword">import</a> <a id="1826" href="Graded.Derived.Empty.html" class="Module">Graded.Derived.Empty</a>
+<a id="1847" class="Keyword">import</a> <a id="1854" href="Graded.Derived.Sigma.html" class="Module">Graded.Derived.Sigma</a>
+<a id="1875" class="Keyword">import</a> <a id="1882" href="Graded.Erasure.Consequences.Non-interference.html" class="Module">Graded.Erasure.Consequences.Non-interference</a>
+<a id="1927" class="Keyword">import</a> <a id="1934" href="Graded.Erasure.Consequences.Soundness.html" class="Module">Graded.Erasure.Consequences.Soundness</a>
+<a id="1972" class="Keyword">import</a> <a id="1979" href="Graded.Erasure.Examples.html" class="Module">Graded.Erasure.Examples</a>
+<a id="2003" class="Keyword">import</a> <a id="2010" href="Graded.Erasure.Extraction.html" class="Module">Graded.Erasure.Extraction</a>
+<a id="2036" class="Keyword">import</a> <a id="2043" href="Graded.Erasure.Extraction.Properties.Usage.html" class="Module">Graded.Erasure.Extraction.Properties.Usage</a>
+<a id="2086" class="Keyword">import</a> <a id="2093" href="Graded.Erasure.LogicalRelation.html" class="Module">Graded.Erasure.LogicalRelation</a>
+<a id="2124" class="Keyword">import</a> <a id="2131" href="Graded.Erasure.LogicalRelation.Fundamental.html" class="Module">Graded.Erasure.LogicalRelation.Fundamental</a>
+<a id="2174" class="Keyword">import</a> <a id="2181" href="Graded.Erasure.LogicalRelation.Fundamental.Counterexample.html" class="Module">Graded.Erasure.LogicalRelation.Fundamental.Counterexample</a>
+<a id="2239" class="Keyword">import</a> <a id="2246" href="Graded.Erasure.LogicalRelation.Hidden.html" class="Module">Graded.Erasure.LogicalRelation.Hidden</a>
+<a id="2284" class="Keyword">import</a> <a id="2291" href="Graded.Erasure.LogicalRelation.Reduction.html" class="Module">Graded.Erasure.LogicalRelation.Reduction</a>
+<a id="2332" class="Keyword">import</a> <a id="2339" href="Graded.Erasure.SucRed.html" class="Module">Graded.Erasure.SucRed</a>
+<a id="2361" class="Keyword">import</a> <a id="2368" href="Graded.Erasure.Target.html" class="Module">Graded.Erasure.Target</a>
+<a id="2390" class="Keyword">import</a> <a id="2397" href="Graded.Erasure.Target.Non-terminating.html" class="Module">Graded.Erasure.Target.Non-terminating</a>
+<a id="2435" class="Keyword">import</a> <a id="2442" href="Graded.FullReduction.html" class="Module">Graded.FullReduction</a>
+<a id="2463" class="Keyword">import</a> <a id="2470" href="Graded.Modality.html" class="Module">Graded.Modality</a>
+<a id="2486" class="Keyword">import</a> <a id="2493" href="Graded.Modality.Instances.Affine.html" class="Module">Graded.Modality.Instances.Affine</a>
+<a id="2526" class="Keyword">import</a> <a id="2533" href="Graded.Modality.Instances.Bounded-distributive-lattice.html" class="Module">Graded.Modality.Instances.Bounded-distributive-lattice</a>
+<a id="2588" class="Keyword">import</a> <a id="2595" href="Graded.Modality.Instances.Erasure.Modality.html" class="Module">Graded.Modality.Instances.Erasure.Modality</a>
+<a id="2638" class="Keyword">import</a> <a id="2645" href="Graded.Modality.Instances.Erasure.Properties.html" class="Module">Graded.Modality.Instances.Erasure.Properties</a>
+<a id="2690" class="Keyword">import</a> <a id="2697" href="Graded.Modality.Instances.Information-flow.html" class="Module">Graded.Modality.Instances.Information-flow</a>
+<a id="2740" class="Keyword">import</a> <a id="2747" href="Graded.Modality.Instances.Linear-or-affine.html" class="Module">Graded.Modality.Instances.Linear-or-affine</a>
+<a id="2790" class="Keyword">import</a> <a id="2797" href="Graded.Modality.Instances.Linearity.html" class="Module">Graded.Modality.Instances.Linearity</a>
+<a id="2833" class="Keyword">import</a> <a id="2840" href="Graded.Modality.Instances.Linearity.Examples.Bad.Nr.html" class="Module">Graded.Modality.Instances.Linearity.Examples.Bad.Nr</a>
+<a id="2892" class="Keyword">import</a> <a id="2899" href="Graded.Modality.Instances.Unit.html" class="Module">Graded.Modality.Instances.Unit</a>
+<a id="2930" class="Keyword">import</a> <a id="2937" href="Graded.Modality.Instances.Zero-one-many.html" class="Module">Graded.Modality.Instances.Zero-one-many</a>
+<a id="2977" class="Keyword">import</a> <a id="2984" href="Graded.Modality.Properties.Addition.html" class="Module">Graded.Modality.Properties.Addition</a>
+<a id="3020" class="Keyword">import</a> <a id="3027" href="Graded.Modality.Properties.Division.html" class="Module">Graded.Modality.Properties.Division</a>
+<a id="3063" class="Keyword">import</a> <a id="3070" href="Graded.Modality.Properties.Has-well-behaved-zero.html" class="Module">Graded.Modality.Properties.Has-well-behaved-zero</a>
+<a id="3119" class="Keyword">import</a> <a id="3126" href="Graded.Modality.Properties.Multiplication.html" class="Module">Graded.Modality.Properties.Multiplication</a>
+<a id="3168" class="Keyword">import</a> <a id="3175" href="Graded.Mode.html" class="Module">Graded.Mode</a>
+<a id="3187" class="Keyword">import</a> <a id="3194" href="Graded.Mode.Instances.Zero-one.html" class="Module">Graded.Mode.Instances.Zero-one</a>
+<a id="3225" class="Keyword">import</a> <a id="3232" href="Graded.Mode.Instances.Zero-one.Variant.html" class="Module">Graded.Mode.Instances.Zero-one.Variant</a>
+<a id="3271" class="Keyword">import</a> <a id="3278" href="Graded.Reduction.Zero-one.html" class="Module">Graded.Reduction.Zero-one</a>
+<a id="3304" class="Keyword">import</a> <a id="3311" href="Graded.Substitution.html" class="Module">Graded.Substitution</a>
+<a id="3331" class="Keyword">import</a> <a id="3338" href="Graded.Substitution.Properties.html" class="Module">Graded.Substitution.Properties</a>
+<a id="3369" class="Keyword">import</a> <a id="3376" href="Graded.Usage.html" class="Module">Graded.Usage</a>
+<a id="3389" class="Keyword">import</a> <a id="3396" href="Graded.Usage.Decidable.html" class="Module">Graded.Usage.Decidable</a>
+<a id="3419" class="Keyword">import</a> <a id="3426" href="Graded.Usage.Inversion.html" class="Module">Graded.Usage.Inversion</a>
+<a id="3449" class="Keyword">import</a> <a id="3456" href="Graded.Usage.Properties.html" class="Module">Graded.Usage.Properties</a>
+<a id="3480" class="Keyword">import</a> <a id="3487" href="Graded.Usage.Properties.Has-well-behaved-zero.html" class="Module">Graded.Usage.Properties.Has-well-behaved-zero</a>
+<a id="3533" class="Keyword">import</a> <a id="3540" href="Graded.Usage.Restrictions.Satisfied.html" class="Module">Graded.Usage.Restrictions.Satisfied</a>
+
+<a id="3577" class="Comment">------------------------------------------------------------------------</a>
+<a id="3650" class="Comment">-- Differences between the paper and the code</a>
+<a id="3696" class="Comment">------------------------------------------------------------------------</a>
+
+<a id="3770" class="Comment">-- The code does not follow the paper exactly. Notably, the</a>
+<a id="3830" class="Comment">-- formalisation contains parameters that make it possible to control</a>
+<a id="3900" class="Comment">-- whether certain features should be included or not (in addition to</a>
+<a id="3970" class="Comment">-- the possibility to choose what grade semiring to use):</a>
+
+<a id="4029" class="Comment">-- * One can choose which modes the theory supports in the form of a</a>
+<a id="4098" class="Comment">--   &quot;mode structure&quot; with respect to a given grade semiring.</a>
+
+<a id="Mode-structure"></a><a id="4161" href="README.html#4161" class="Function">Mode-structure</a> <a id="4176" class="Symbol">=</a> <a id="4178" href="Graded.Mode.html#1754" class="Record">Graded.Mode.IsMode</a>
+
+<a id="4198" class="Comment">-- In the paper the theory with either a single mode or two modes is</a>
+<a id="4267" class="Comment">-- discussed.</a>
+
+<a id="Zero-one-mode"></a><a id="4282" href="README.html#4282" class="Function">Zero-one-mode</a>  <a id="4297" class="Symbol">=</a> <a id="4299" href="Graded.Mode.Instances.Zero-one.html#18686" class="Function">Graded.Mode.Instances.Zero-one.Zero-one-isMode</a>
+
+<a id="4347" class="Comment">-- In the formalization, the choice of allowing one or two modes is done</a>
+<a id="4420" class="Comment">-- through the type Mode-variant.</a>
+
+<a id="Mode-variant"></a><a id="4455" href="README.html#4455" class="Function">Mode-variant</a> <a id="4468" class="Symbol">=</a> <a id="4470" href="Graded.Mode.Instances.Zero-one.Variant.html#522" class="Record">Graded.Mode.Instances.Zero-one.Variant.Mode-variant</a>
+
+<a id="4523" class="Comment">-- * One can choose whether to allow strong unit types. Furthermore</a>
+<a id="4591" class="Comment">--   one can choose whether to allow binders of the form B_p^q, where</a>
+<a id="4661" class="Comment">--   p and q are grades and B is &quot;Π&quot;, &quot;strong Σ&quot; or &quot;weak Σ&quot;:</a>
+
+<a id="types"></a><a id="4724" href="README.html#4724" class="Function">types</a> <a id="4730" class="Symbol">=</a> <a id="4732" href="Configuration-types.html#10610" class="Record">Configuration-types.Type-configuration</a>
+
+<a id="4772" class="Comment">--   This parameter does not affect the syntax, but if a term has a</a>
+<a id="4840" class="Comment">--   certain type (&quot;Unit&quot; or &quot;B_p^q C D&quot;), then this type must be</a>
+<a id="4906" class="Comment">--   allowed:</a>
+
+<a id="Unit-allowed"></a><a id="4921" href="README.html#4921" class="Function">Unit-allowed</a> <a id="4934" class="Symbol">=</a> <a id="4936" href="Definition.Typed.Inversion.html#9667" class="Function">Definition.Typed.Inversion.⊢∷Unit→Unit-allowed</a>
+<a id="ΠΣ-allowed"></a><a id="4983" href="README.html#4983" class="Function">ΠΣ-allowed</a>   <a id="4996" class="Symbol">=</a> <a id="4998" href="Definition.Typed.Inversion.html#10426" class="Function">Definition.Typed.Inversion.⊢∷ΠΣ→ΠΣ-allowed</a>
+
+<a id="5042" class="Comment">-- * One can choose whether to allow the term prodrec_r,p^q (and one</a>
+<a id="5111" class="Comment">--   can choose to only allow this term for the mode 𝟘ᵐ):</a>
+
+<a id="prodrec"></a><a id="5170" href="README.html#5170" class="Function">prodrec</a> <a id="5178" class="Symbol">=</a> <a id="5180" href="Configuration-types.html#16027" class="Field">Configuration-types.Configuration.Prodrec-allowed</a>
+
+<a id="5231" class="Comment">--   This only affects the usage relation. If prodrec_r,p^q A t u is</a>
+<a id="5300" class="Comment">--   well-resourced (with respect to a given mode), then the term is</a>
+<a id="5369" class="Comment">--   allowed (for that mode):</a>
+
+<a id="prodrec-allowed"></a><a id="5400" href="README.html#5400" class="Function">prodrec-allowed</a> <a id="5416" class="Symbol">=</a> <a id="5418" href="Graded.Usage.Inversion.html#10566" class="Function">Graded.Usage.Inversion.inv-usage-prodrec</a>
+
+<a id="5460" class="Comment">--   One can use this parameter to rule out erased matches for weak</a>
+<a id="5528" class="Comment">--   Σ-types:</a>
+
+<a id="no-erased-matches"></a><a id="5543" href="README.html#5543" class="Function">no-erased-matches</a> <a id="5561" class="Symbol">=</a>
+  <a id="5565" href="Configuration-types.Configuration.Zero-one.html#7053" class="Function">Configuration-types.Configuration.Zero-one.no-erased-matches</a>
+
+<a id="5627" class="Comment">-- * One can choose which usage rule to use for natrec, either</a>
+<a id="5690" class="Comment">--   using the one defined using natrec-star, or the alternative</a>
+<a id="5755" class="Comment">--   usage rule from Section 7.1.4 (as mentioned above, a third usage</a>
+<a id="5825" class="Comment">--   rule has been added since the paper was published).</a>
+<a id="5882" class="Comment">--</a>
+<a id="5885" class="Comment">--   Mutually exclusive types, Nr-available, Nr-not-available</a>
+<a id="5947" class="Comment">--   are used to control which usage rules are available for natrec.</a>
+<a id="6016" class="Comment">--   If Nr-available is inhabited then the rule with the nr function is</a>
+<a id="6088" class="Comment">--   used and if Nr-not-available is inhabited then the rule from</a>
+<a id="6154" class="Comment">--   Section 7.1.4 is used. (There is also a third option which is not</a>
+<a id="6225" class="Comment">--   presented here.)</a>
+
+<a id="Nr-available"></a><a id="6248" href="README.html#6248" class="Function">Nr-available</a> <a id="6261" class="Symbol">=</a>
+  <a id="6265" href="Configuration-types.html#16530" class="Function">Configuration-types.Configuration.Nr-available</a>
+<a id="Nr-not-available"></a><a id="6312" href="README.html#6312" class="Function">Nr-not-available</a> <a id="6329" class="Symbol">=</a>
+  <a id="6333" href="Configuration-types.html#16602" class="Function">Configuration-types.Configuration.Nr-not-available</a>
+
+<a id="6385" class="Comment">-- Note that some results have only been proved for certain variants</a>
+<a id="6454" class="Comment">-- of the theory.</a>
+
+<a id="6473" class="Comment">-- Some modules are parameterized by a collection of equality</a>
+<a id="6535" class="Comment">-- relations and properties of those relations. The reducibility</a>
+<a id="6600" class="Comment">-- logical relation and its fundamental lemmas are defined/proved for</a>
+<a id="6670" class="Comment">-- any such collection, and can be instantiated for either the normal</a>
+<a id="6740" class="Comment">-- type and term equality, or algorithmic equality relations.</a>
+
+<a id="6803" class="Comment">-- The formalized type theory is larger than the one presented in the</a>
+<a id="6873" class="Comment">-- paper and additionally contains:</a>
+<a id="6909" class="Comment">--</a>
+<a id="6912" class="Comment">-- * Identity types. One can optionally enable equality reflection, and</a>
+<a id="6984" class="Comment">--   some properties have been proved under the assumption that equality</a>
+<a id="7057" class="Comment">--   reflection is not enabled (in some cases the assumption is that</a>
+<a id="7126" class="Comment">--   equality reflection is not enabled or the context is empty).</a>
+<a id="7192" class="Comment">--</a>
+<a id="7195" class="Comment">-- * Instead of a single universe there is a countably infinite universe</a>
+<a id="7268" class="Comment">--   hierarchy, with optional support for a level type and universe</a>
+<a id="7336" class="Comment">--   polymorphism, and optional support for the levels ω, ω + 1, and so</a>
+<a id="7408" class="Comment">--   on.</a>
+<a id="7417" class="Comment">--</a>
+<a id="7420" class="Comment">-- * Quotient types.</a>
+<a id="7441" class="Comment">--</a>
+<a id="7444" class="Comment">-- * Top-level definitions with optional support for opacity.</a>
+<a id="7506" class="Comment">--</a>
+<a id="7509" class="Comment">-- Generally, the results we present in the paper hold also when these</a>
+<a id="7580" class="Comment">-- features are included but some results might only have been shown</a>
+<a id="7649" class="Comment">-- with some of these features turned off or with changed preconditions.</a>
+<a id="7722" class="Comment">-- The most notable is perhaps that soundness of erasure is shown under</a>
+<a id="7794" class="Comment">-- the assumption that we do not have equality reflection.</a>
+
+<a id="7854" class="Comment">-- There are also other differences between the paper and the</a>
+<a id="7916" class="Comment">-- formalisation. Quite a few such differences are noted below.</a>
+
+<a id="7981" class="Comment">------------------------------------------------------------------------</a>
+<a id="8054" class="Comment">-- Pointers to results from the paper</a>
+<a id="8092" class="Comment">------------------------------------------------------------------------</a>
+
+<a id="8166" class="Comment">-- The remainder of this file contains pointers to results from the</a>
+<a id="8234" class="Comment">-- paper.</a>
+
+<a id="8245" class="Comment">------------------------------------------------------------------------</a>
+<a id="8318" class="Comment">-- 2: Relation to the state of the art</a>
+
+<a id="8358" class="Comment">------------------------------------------------------------------------</a>
+<a id="8431" class="Comment">-- 2.2: Usage accounting also in types</a>
+
+<a id="8471" class="Comment">-- A relation which can be used to force the two grade annotations on</a>
+<a id="8541" class="Comment">-- Π- and Σ-types to be equal.</a>
+
+<a id="ΠΣ-allowed′"></a><a id="8573" href="README.html#8573" class="Function">ΠΣ-allowed′</a> <a id="8585" class="Symbol">=</a> <a id="8587" href="Configuration-types.html#11144" class="Field">Configuration-types.Type-configuration.ΠΣ-allowed</a>
+
+<a id="8638" class="Comment">------------------------------------------------------------------------</a>
+<a id="8711" class="Comment">-- 3: Grades as ordered semirings</a>
+
+<a id="8746" class="Comment">-- Definition 3.1: Grade semiring.</a>
+<a id="8781" class="Comment">--</a>
+<a id="8784" class="Comment">-- Unlike in the paper equality is not required to be decidable (only</a>
+<a id="8854" class="Comment">-- equality with the grade 𝟘). Instead this property is assumed where</a>
+<a id="8924" class="Comment">-- it is used.</a>
+<a id="8939" class="Comment">--</a>
+<a id="8942" class="Comment">-- In the formaliztion, grade semiring are defined without nr functions.</a>
+<a id="9015" class="Comment">-- Instead, grade semiring may satisfy the property of &quot;having an nr</a>
+<a id="9084" class="Comment">-- function&quot;. In the paper we assume that all grade semirings have an nr</a>
+<a id="9157" class="Comment">-- function.</a>
+<a id="9170" class="Comment">--</a>
+<a id="9173" class="Comment">-- In the formalization, grade semirings are referred to as</a>
+<a id="9233" class="Comment">-- &quot;modalities&quot;.</a>
+
+<a id="Grade-semiring"></a><a id="9251" href="README.html#9251" class="Function">Grade-semiring</a> <a id="9266" class="Symbol">=</a> <a id="9268" href="Graded.Modality.html#581" class="Record">Graded.Modality.Modality</a>
+<a id="Has-nr"></a><a id="9293" href="README.html#9293" class="Function">Has-nr</a> <a id="9300" class="Symbol">=</a> <a id="9302" href="Graded.Modality.html#5686" class="Record">Graded.Modality.Has-nr</a>
+
+<a id="9326" class="Comment">-- Addition and multiplication are monotone operations.</a>
+
+<a id="+-monotone"></a><a id="9383" href="README.html#9383" class="Function">+-monotone</a> <a id="9394" class="Symbol">=</a> <a id="9396" href="Graded.Modality.Properties.Addition.html#1185" class="Function">Graded.Modality.Properties.Addition.+-monotone</a>
+<a id="·-monotone"></a><a id="9443" href="README.html#9443" class="Function">·-monotone</a> <a id="9454" class="Symbol">=</a> <a id="9456" href="Graded.Modality.Properties.Multiplication.html#1138" class="Function">Graded.Modality.Properties.Multiplication.·-monotone</a>
+
+<a id="9510" class="Comment">-- Usage contexts.</a>
+<a id="9529" class="Comment">--</a>
+<a id="9532" class="Comment">-- The usage contexts are defined as (length-indexed) lists, not as</a>
+<a id="9600" class="Comment">-- functions from variables.</a>
+
+<a id="Conₘ"></a><a id="9630" href="README.html#9630" class="Function">Conₘ</a> <a id="9635" class="Symbol">=</a> <a id="9637" href="Graded.Context.html#729" class="Datatype">Graded.Context.Conₘ</a>
+
+<a id="9658" class="Comment">-- Lifted operators for usage contexts.</a>
+
+<a id="_+_"></a><a id="9699" href="README.html#9699" class="Function Operator">_+_</a> <a id="9703" class="Symbol">=</a> <a id="9705" href="Graded.Context.html#1574" class="Function Operator">Graded.Context._+ᶜ_</a>
+<a id="_·_"></a><a id="9725" href="README.html#9725" class="Function Operator">_·_</a> <a id="9729" class="Symbol">=</a> <a id="9731" href="Graded.Context.html#1806" class="Function Operator">Graded.Context._·ᶜ_</a>
+<a id="_∧_"></a><a id="9751" href="README.html#9751" class="Function Operator">_∧_</a> <a id="9755" class="Symbol">=</a> <a id="9757" href="Graded.Context.html#1694" class="Function Operator">Graded.Context._∧ᶜ_</a>
+<a id="nrᶜ"></a><a id="9777" href="README.html#9777" class="Function">nrᶜ</a> <a id="9781" class="Symbol">=</a> <a id="9783" href="Graded.Context.html#2083" class="Function">Graded.Context.nrᶜ</a>
+
+<a id="9803" class="Comment">-- Usage contexts of a given size form a left semimodule.</a>
+
+<a id="left-semimodule"></a><a id="9862" href="README.html#9862" class="Function">left-semimodule</a> <a id="9878" class="Symbol">=</a> <a id="9880" href="Graded.Context.Properties.html#5666" class="Function">Graded.Context.Properties.Conₘ-semimodule</a>
+
+<a id="9923" class="Comment">-- The order relation lifted to usage contexts.</a>
+
+<a id="_≤_"></a><a id="9972" href="README.html#9972" class="Function Operator">_≤_</a> <a id="9976" class="Symbol">=</a> <a id="9978" href="Graded.Context.html#1928" class="Function Operator">Graded.Context._≤ᶜ_</a>
+
+<a id="9999" class="Comment">-- The trivial (one element) grade semiring.</a>
+
+<a id="unitGradeSemiring"></a><a id="10045" href="README.html#10045" class="Function">unitGradeSemiring</a> <a id="10063" class="Symbol">=</a> <a id="10065" href="Graded.Modality.Instances.Unit.html#3595" class="Function">Graded.Modality.Instances.Unit.UnitModality</a>
+
+<a id="10110" class="Comment">-- The erasure grade semiring.</a>
+
+<a id="erasureGradeSemiring"></a><a id="10142" href="README.html#10142" class="Function">erasureGradeSemiring</a> <a id="10163" class="Symbol">=</a>
+  <a id="10167" href="Graded.Modality.Instances.Erasure.Modality.html#511" class="Function">Graded.Modality.Instances.Erasure.Modality.ErasureModality</a>
+
+<a id="10227" class="Comment">-- The erasure grade semiring has only one lawful definition of the nr</a>
+<a id="10298" class="Comment">-- function.</a>
+
+<a id="erasure-nr-unique"></a><a id="10312" href="README.html#10312" class="Function">erasure-nr-unique</a> <a id="10330" class="Symbol">=</a>
+  <a id="10334" href="Graded.Modality.Instances.Erasure.Properties.html#9450" class="Function">Graded.Modality.Instances.Erasure.Properties.nr-unique</a>
+
+<a id="10390" class="Comment">-- An &quot;affine types&quot; grade semiring.</a>
+
+<a id="affineGradeSemiring"></a><a id="10428" href="README.html#10428" class="Function">affineGradeSemiring</a> <a id="10448" class="Symbol">=</a>
+  <a id="10452" href="Graded.Modality.Instances.Affine.html#949" class="Function">Graded.Modality.Instances.Affine.affineModality</a>
+
+<a id="10501" class="Comment">-- A &quot;linear types&quot; grade semiring.</a>
+
+<a id="linearityGradeSemiring"></a><a id="10538" href="README.html#10538" class="Function">linearityGradeSemiring</a> <a id="10561" class="Symbol">=</a>
+  <a id="10565" href="Graded.Modality.Instances.Linearity.html#961" class="Function">Graded.Modality.Instances.Linearity.linearityModality</a>
+
+<a id="10620" class="Comment">-- A &quot;linear or affine types&quot; grade semiring.</a>
+<a id="10666" class="Comment">--</a>
+<a id="10669" class="Comment">-- Note that the names of two of the grades differ from those used in</a>
+<a id="10739" class="Comment">-- the paper. The formalization uses ≤ω for unrestricted usage and ≤𝟙</a>
+<a id="10809" class="Comment">-- for affine usage.</a>
+
+<a id="linearOrAffineGradeSemiring"></a><a id="10831" href="README.html#10831" class="Function">linearOrAffineGradeSemiring</a> <a id="10859" class="Symbol">=</a>
+  <a id="10863" href="Graded.Modality.Instances.Linear-or-affine.html#8312" class="Function">Graded.Modality.Instances.Linear-or-affine.linear-or-affine</a>
+
+<a id="10924" class="Comment">-- Bounded, distributive lattices are grade semirings.</a>
+
+<a id="boundedDistributiveLatticeGradeSemiring"></a><a id="10980" href="README.html#10980" class="Function">boundedDistributiveLatticeGradeSemiring</a> <a id="11020" class="Symbol">=</a>
+  <a id="11024" href="Graded.Modality.Instances.Bounded-distributive-lattice.html#1191" class="Function">Graded.Modality.Instances.Bounded-distributive-lattice.modality</a>
+
+<a id="11089" class="Comment">-- A valid nr function for bounded, distributive lattices.</a>
+
+<a id="boundedDistributiveLatticeGradeSemiring-nr"></a><a id="11149" href="README.html#11149" class="Function">boundedDistributiveLatticeGradeSemiring-nr</a> <a id="11192" class="Symbol">=</a>
+  <a id="11196" href="Graded.Modality.Instances.Bounded-distributive-lattice.html#3942" class="Function">Graded.Modality.Instances.Bounded-distributive-lattice.nr≡∧</a>
+
+<a id="11257" class="Comment">------------------------------------------------------------------------</a>
+<a id="11330" class="Comment">-- 4: Type Theory with Grades</a>
+
+<a id="11361" class="Comment">-- The grammar of the language.</a>
+<a id="11393" class="Comment">--</a>
+<a id="11396" class="Comment">-- As discussed above, the grammar contains more terms than are</a>
+<a id="11460" class="Comment">-- included in the paper related to e.g. identity types, definitions and</a>
+<a id="11533" class="Comment">-- quotient types. It also contains unit types which are only discussed</a>
+<a id="11605" class="Comment">-- in Section 7.3.</a>
+<a id="11624" class="Comment">--</a>
+<a id="11627" class="Comment">-- Unlike in the paper the type of weakenings is well-scoped: it is</a>
+<a id="11695" class="Comment">-- indexed by a natural number, the numer of free variables it may refer</a>
+<a id="11768" class="Comment">-- to (or the size of the context under which it is typed).</a>
+
+<a id="grammar"></a><a id="11829" href="README.html#11829" class="Function">grammar</a> <a id="11837" class="Symbol">=</a> <a id="11839" href="Definition.Untyped.html#1210" class="Function">Definition.Untyped.Term</a>
+
+<a id="11864" class="Comment">-- Weakenings.</a>
+<a id="11879" class="Comment">--</a>
+<a id="11882" class="Comment">-- Unlike in the paper the type of weakenings is well-scoped: it is</a>
+<a id="11950" class="Comment">-- indexed by two natural numbers, the sizes of the target and source</a>
+<a id="12020" class="Comment">-- contexts, respectively.</a>
+<a id="12047" class="Comment">--</a>
+<a id="12050" class="Comment">-- The lifting constructor ⇑ is called lift, and the shifting</a>
+<a id="12112" class="Comment">-- constructor ↑ is called step.</a>
+
+<a id="Wk"></a><a id="12146" href="README.html#12146" class="Function">Wk</a> <a id="12149" class="Symbol">=</a> <a id="12151" href="Definition.Untyped.NotParametrised.html#2958" class="Datatype">Definition.Untyped.Wk</a>
+
+<a id="12174" class="Comment">-- Application of a weakening to a term.</a>
+<a id="12215" class="Comment">--</a>
+<a id="12218" class="Comment">-- Note that the notation used for applying a weakening is different</a>
+<a id="12287" class="Comment">-- in the paper and the formalization.</a>
+
+<a id="weakening"></a><a id="12327" href="README.html#12327" class="Function">weakening</a> <a id="12337" class="Symbol">=</a> <a id="12339" href="Definition.Untyped.html#18268" class="Function">Definition.Untyped.wk</a>
+
+<a id="12362" class="Comment">-- Application of a weakening to a de Bruijn index.</a>
+
+<a id="weakening-of-variable"></a><a id="12415" href="README.html#12415" class="Function">weakening-of-variable</a> <a id="12437" class="Symbol">=</a> <a id="12439" href="Definition.Untyped.NotParametrised.html#4309" class="Function">Definition.Untyped.wkVar</a>
+
+<a id="12465" class="Comment">-- Substitutions.</a>
+<a id="12483" class="Comment">--</a>
+<a id="12486" class="Comment">-- Unlike in the paper the type of substitutions is well-scoped: it is</a>
+<a id="12557" class="Comment">-- indexed by two natural numbers, the sizes of the target and source</a>
+<a id="12627" class="Comment">-- contexts, respectively.</a>
+
+<a id="Subst"></a><a id="12655" href="README.html#12655" class="Function">Subst</a> <a id="12661" class="Symbol">=</a> <a id="12663" href="Definition.Untyped.html#21549" class="Function">Definition.Untyped.Subst</a>
+
+<a id="12689" class="Comment">-- Application of a substitution to a term.</a>
+
+<a id="_[_]"></a><a id="12734" href="README.html#12734" class="Function Operator">_[_]</a> <a id="12739" class="Symbol">=</a> <a id="12741" href="Definition.Untyped.html#23898" class="Function Operator">Definition.Untyped._[_]</a>
+
+<a id="12766" class="Comment">-- Some other substitution operations from the paper.</a>
+
+<a id="identity"></a><a id="12821" href="README.html#12821" class="Function">identity</a>  <a id="12831" class="Symbol">=</a> <a id="12833" href="Definition.Untyped.html#22746" class="Function">Definition.Untyped.idSubst</a>
+<a id="shifting"></a><a id="12860" href="README.html#12860" class="Function">shifting</a>  <a id="12870" class="Symbol">=</a> <a id="12872" href="Definition.Untyped.html#22861" class="Function">Definition.Untyped.wk1Subst</a>
+<a id="lifting"></a><a id="12900" href="README.html#12900" class="Function">lifting</a>   <a id="12910" class="Symbol">=</a> <a id="12912" href="Definition.Untyped.html#23206" class="Function">Definition.Untyped.liftSubst</a>
+<a id="extension"></a><a id="12941" href="README.html#12941" class="Function">extension</a> <a id="12951" class="Symbol">=</a> <a id="12953" href="Definition.Untyped.html#26234" class="Function">Definition.Untyped.consSubst</a>
+<a id="head"></a><a id="12982" href="README.html#12982" class="Function">head</a>      <a id="12992" class="Symbol">=</a> <a id="12994" href="Definition.Untyped.html#22132" class="Function">Definition.Untyped.head</a>
+<a id="tail"></a><a id="13018" href="README.html#13018" class="Function">tail</a>      <a id="13028" class="Symbol">=</a> <a id="13030" href="Definition.Untyped.html#22315" class="Function">Definition.Untyped.tail</a>
+
+<a id="13055" class="Comment">-- The typing relations.</a>
+<a id="13080" class="Comment">--</a>
+<a id="13083" class="Comment">-- These relations are parametrised by a value of type</a>
+<a id="13138" class="Comment">-- Type-configuration, which can be used to restrict certain types, as</a>
+<a id="13209" class="Comment">-- discussed above.</a>
+<a id="13229" class="Comment">--</a>
+<a id="13232" class="Comment">-- Note also that some rules for Π and Σ have been merged.</a>
+<a id="13291" class="Comment">--</a>
+<a id="13294" class="Comment">-- In some rules fording (equality hypotheses) is used to equate</a>
+<a id="13359" class="Comment">-- grades. In the paper such equated grades are simply shown as a</a>
+<a id="13425" class="Comment">-- single grade.</a>
+
+<a id="⊢_"></a><a id="13443" href="README.html#13443" class="Function Operator">⊢_</a>      <a id="13451" class="Symbol">=</a> <a id="13453" href="Definition.Typed.html#2556" class="Function Operator">Definition.Typed.⊢_</a>
+<a id="_⊢_"></a><a id="13473" href="README.html#13473" class="Function Operator">_⊢_</a>     <a id="13481" class="Symbol">=</a> <a id="13483" href="Definition.Typed.html#2645" class="Datatype Operator">Definition.Typed._⊢_</a>
+<a id="_⊢_∷_"></a><a id="13504" href="README.html#13504" class="Function Operator">_⊢_∷_</a>   <a id="13512" class="Symbol">=</a> <a id="13514" href="Definition.Typed.html#3196" class="Datatype Operator">Definition.Typed._⊢_∷_</a>
+<a id="_⊢_≡_"></a><a id="13537" href="README.html#13537" class="Function Operator">_⊢_≡_</a>   <a id="13545" class="Symbol">=</a> <a id="13547" href="Definition.Typed.html#8782" class="Datatype Operator">Definition.Typed._⊢_≡_</a>
+<a id="_⊢_≡_∷_"></a><a id="13570" href="README.html#13570" class="Function Operator">_⊢_≡_∷_</a> <a id="13578" class="Symbol">=</a> <a id="13580" href="Definition.Typed.html#9724" class="Datatype Operator">Definition.Typed._⊢_≡_∷_</a>
+<a id="_∷_∈_"></a><a id="13605" href="README.html#13605" class="Function Operator">_∷_∈_</a>   <a id="13613" class="Symbol">=</a> <a id="13615" href="Definition.Typed.html#1290" class="Datatype Operator">Definition.Typed._∷_∈_</a>
+
+<a id="13639" class="Comment">-- Typing contexts.</a>
+
+<a id="Con"></a><a id="13660" href="README.html#13660" class="Function">Con</a> <a id="13664" class="Symbol">=</a> <a id="13666" href="Definition.Untyped.NotParametrised.html#957" class="Datatype">Definition.Untyped.Con</a>
+
+<a id="13690" class="Comment">-- One can define something like prodrec for the strong Σ-types.</a>
+
+<a id="prodrec-for-Σₚ"></a><a id="13756" href="README.html#13756" class="Function">prodrec-for-Σₚ</a>              <a id="13784" class="Symbol">=</a> <a id="13786" href="Definition.Untyped.Sigma.html#1453" class="Function">Definition.Untyped.Sigma.prodrecˢ</a>
+<a id="prodrec-for-Σₚ-type-correct"></a><a id="13820" href="README.html#13820" class="Function">prodrec-for-Σₚ-type-correct</a> <a id="13848" class="Symbol">=</a> <a id="13850" href="Definition.Typed.Properties.Admissible.Sigma.html#10387" class="Function">Definition.Typed.Properties.prodrecˢⱼ</a>
+
+<a id="13889" class="Comment">-- However, our definition does not in general satisfy the usage rule</a>
+<a id="13959" class="Comment">-- for prodrec.</a>
+
+<a id="prodrec-for-Σₚ-usage"></a><a id="13976" href="README.html#13976" class="Function">prodrec-for-Σₚ-usage</a> <a id="13997" class="Symbol">=</a> <a id="13999" href="Graded.Derived.Sigma.html#11913" class="Function">Graded.Derived.Sigma.¬prodrecₘ</a>
+
+<a id="14031" class="Comment">-- One can also define projections for weak Σ-types by using prodrec.</a>
+
+<a id="fst-for-Σᵣ"></a><a id="14102" href="README.html#14102" class="Function">fst-for-Σᵣ</a> <a id="14113" class="Symbol">=</a> <a id="14115" href="Definition.Untyped.Sigma.html#2342" class="Function">Definition.Untyped.Sigma.Fstʷ-sndʷ.fstʷ</a>
+<a id="snd-for-Σᵣ"></a><a id="14155" href="README.html#14155" class="Function">snd-for-Σᵣ</a> <a id="14166" class="Symbol">=</a> <a id="14168" href="Definition.Untyped.Sigma.html#2460" class="Function">Definition.Untyped.Sigma.Fstʷ-sndʷ.sndʷ</a>
+
+<a id="14209" class="Comment">-- However, η-equality does not hold in general for our definitions.</a>
+
+<a id="no-η-equality-Σᵣ"></a><a id="14279" href="README.html#14279" class="Function">no-η-equality-Σᵣ</a> <a id="14296" class="Symbol">=</a>
+  <a id="14300" href="Definition.Typed.Consequences.Admissible.Sigma.html#6629" class="Function">Definition.Typed.Consequences.Admissible.Sigma.¬-Σʷ-η-prodʷ-fstʷ-sndʷ</a>
+
+<a id="14371" class="Comment">-- Reduction relations</a>
+
+<a id="_⊢_⇒_"></a><a id="14395" href="README.html#14395" class="Function Operator">_⊢_⇒_</a>    <a id="14404" class="Symbol">=</a> <a id="14406" href="Definition.Typed.html#28459" class="Datatype Operator">Definition.Typed._⊢_⇒_</a>
+<a id="_⊢_⇒_∷_"></a><a id="14429" href="README.html#14429" class="Function Operator">_⊢_⇒_∷_</a>  <a id="14438" class="Symbol">=</a> <a id="14440" href="Definition.Typed.html#21275" class="Datatype Operator">Definition.Typed._⊢_⇒_∷_</a>
+<a id="_⊢_⇒*_"></a><a id="14465" href="README.html#14465" class="Function Operator">_⊢_⇒*_</a>   <a id="14474" class="Symbol">=</a> <a id="14476" href="Definition.Typed.html#28897" class="Datatype Operator">Definition.Typed._⊢_⇒*_</a>
+<a id="_⊢_⇒*_∷_"></a><a id="14500" href="README.html#14500" class="Function Operator">_⊢_⇒*_∷_</a> <a id="14509" class="Symbol">=</a> <a id="14511" href="Definition.Typed.html#28640" class="Datatype Operator">Definition.Typed._⊢_⇒*_∷_</a>
+
+<a id="14538" class="Comment">-- Theorem 4.1: WHNF:s do not reduce.</a>
+
+<a id="Theorem-4-1a"></a><a id="14577" href="README.html#14577" class="Function">Theorem-4-1a</a> <a id="14590" class="Symbol">=</a> <a id="14592" href="Definition.Typed.Properties.Reduction.html#20141" class="Function">Definition.Typed.Properties.whnfRed*Term</a>
+<a id="Theorem-4-1b"></a><a id="14633" href="README.html#14633" class="Function">Theorem-4-1b</a> <a id="14646" class="Symbol">=</a> <a id="14648" href="Definition.Typed.Properties.Reduction.html#20380" class="Function">Definition.Typed.Properties.whnfRed*</a>
+
+<a id="14686" class="Comment">-- Theorem 4.2: WHNF is unique.</a>
+
+<a id="Theorem-4-2a"></a><a id="14719" href="README.html#14719" class="Function">Theorem-4-2a</a> <a id="14732" class="Symbol">=</a> <a id="14734" href="Definition.Typed.Properties.Reduction.html#28657" class="Function">Definition.Typed.Properties.whrDet*Term</a>
+<a id="Theorem-4-2b"></a><a id="14774" href="README.html#14774" class="Function">Theorem-4-2b</a> <a id="14787" class="Symbol">=</a> <a id="14789" href="Definition.Typed.Properties.Reduction.html#29152" class="Function">Definition.Typed.Properties.whrDet*</a>
+
+<a id="14826" class="Comment">-- Some properties that are proved via well-founded induction or a</a>
+<a id="14893" class="Comment">-- reducibility logical relation:</a>
+
+<a id="14928" class="Comment">-- * Admissibility of substitution.</a>
+
+<a id="substitutionAdmissible"></a><a id="14965" href="README.html#14965" class="Function">substitutionAdmissible</a> <a id="14988" class="Symbol">=</a>
+  <a id="14992" href="Definition.Typed.Substitution.Primitive.Primitive.html#75878" class="Function">Definition.Typed.Substitution.subst-⊢</a>
+<a id="substitutionAdmissibleEq"></a><a id="15030" href="README.html#15030" class="Function">substitutionAdmissibleEq</a> <a id="15055" class="Symbol">=</a>
+  <a id="15059" href="Definition.Typed.Substitution.Primitive.Primitive.html#76625" class="Function">Definition.Typed.Substitution.subst-⊢≡</a>
+
+<a id="15099" class="Comment">-- * Normalization.</a>
+
+<a id="normalization"></a><a id="15120" href="README.html#15120" class="Function">normalization</a>     <a id="15138" class="Symbol">=</a> <a id="15140" href="Definition.Typed.Consequences.Reduction.html#8887" class="Function">Definition.Typed.Consequences.Reduction.whNorm</a>
+<a id="normalizationTerm"></a><a id="15187" href="README.html#15187" class="Function">normalizationTerm</a> <a id="15205" class="Symbol">=</a> <a id="15207" href="Definition.Typed.Consequences.Reduction.html#17151" class="Function">Definition.Typed.Consequences.Reduction.whNormTerm</a>
+
+<a id="15259" class="Comment">-- * Decidability of equality.</a>
+
+<a id="decEq"></a><a id="15291" href="README.html#15291" class="Function">decEq</a>     <a id="15301" class="Symbol">=</a> <a id="15303" href="Definition.Typed.Decidable.Equality.html#956" class="Function">Definition.Typed.Decidable.Equality.decEq</a>
+<a id="decEqTerm"></a><a id="15345" href="README.html#15345" class="Function">decEqTerm</a> <a id="15355" class="Symbol">=</a> <a id="15357" href="Definition.Typed.Decidable.Equality.html#1205" class="Function">Definition.Typed.Decidable.Equality.decEqTerm</a>
+
+<a id="15404" class="Comment">-- * Decidability of type-checking for some terms and types.</a>
+
+<a id="decTypeCheck"></a><a id="15466" href="README.html#15466" class="Function">decTypeCheck</a>      <a id="15484" class="Symbol">=</a> <a id="15486" href="Definition.Typed.Decidable.html#5091" class="Function">Definition.Typed.Decidable.decConTermTypeᶜ</a>
+<a id="decTypeCheck′"></a><a id="15529" href="README.html#15529" class="Function">decTypeCheck′</a>     <a id="15547" class="Symbol">=</a> <a id="15549" href="Definition.Typed.Decidable.html#1530" class="Function">Definition.Typed.Decidable.decTermᶜ</a>
+<a id="decTypeCheckType"></a><a id="15585" href="README.html#15585" class="Function">decTypeCheckType</a>  <a id="15603" class="Symbol">=</a> <a id="15605" href="Definition.Typed.Decidable.html#4800" class="Function">Definition.Typed.Decidable.decConTypeᶜ</a>
+<a id="decTypeCheckType′"></a><a id="15644" href="README.html#15644" class="Function">decTypeCheckType′</a> <a id="15662" class="Symbol">=</a> <a id="15664" href="Definition.Typed.Decidable.html#1299" class="Function">Definition.Typed.Decidable.dec</a>
+
+<a id="15696" class="Comment">------------------------------------------------------------------------</a>
+<a id="15769" class="Comment">-- 5: Assigning grades</a>
+
+<a id="15793" class="Comment">-- Definition 5.1: The usage relation.</a>
+<a id="15832" class="Comment">--</a>
+<a id="15835" class="Comment">-- The usage relation is indexed by a mode, and one can choose to have</a>
+<a id="15906" class="Comment">-- only one mode (𝟙ᵐ). In this case the mode 𝟘ᵐ is equal to 𝟙ᵐ,</a>
+<a id="15970" class="Comment">-- m ᵐ· p is equal to 𝟙ᵐ, and ⌜ m ⌝ is equal to the grade semiring&#39;s</a>
+<a id="16039" class="Comment">-- one.</a>
+<a id="16047" class="Comment">--</a>
+<a id="16050" class="Comment">-- The usage rules for prodrec and emptyrec in the paper contain</a>
+<a id="16115" class="Comment">-- side conditions. In the formalization these are more general and</a>
+<a id="16183" class="Comment">-- mention more grades as well as the mode.</a>
+<a id="16227" class="Comment">--</a>
+<a id="16230" class="Comment">-- There are three alternative usage rules for natrec. One is the one</a>
+<a id="16300" class="Comment">-- from Section 5 using an nr funciton. There are also two rules which</a>
+<a id="16371" class="Comment">-- are not used in this paper.</a>
+
+<a id="_▸_"></a><a id="16403" href="README.html#16403" class="Function Operator">_▸_</a> <a id="16407" class="Symbol">=</a> <a id="16409" href="Graded.Usage.html#9654" class="Datatype Operator">Graded.Usage._▸[_]_</a>
+
+<a id="16430" class="Comment">-- A safe head function for lists</a>
+
+<a id="safe-head"></a><a id="16465" href="README.html#16465" class="Function">safe-head</a> <a id="16475" class="Symbol">=</a> <a id="16477" href="Graded.Erasure.Examples.html#20307" class="Function">Graded.Erasure.Examples.head</a>
+
+<a id="16507" class="Comment">-- Definition 5.2: Usage inference.</a>
+
+<a id="∣_∣"></a><a id="16544" href="README.html#16544" class="Function Operator">∣_∣</a> <a id="16548" class="Symbol">=</a> <a id="16550" href="Graded.Usage.html#3113" class="Function Operator">Graded.Usage.⌈_⌉</a>
+
+<a id="16568" class="Comment">-- Theorem 5.1: Principality.</a>
+
+<a id="Theorem-5-1a"></a><a id="16599" href="README.html#16599" class="Function">Theorem-5-1a</a> <a id="16612" class="Symbol">=</a> <a id="16614" href="Graded.Usage.Properties.html#107004" class="Function">Graded.Usage.Properties.usage-inf</a>
+<a id="Theorem-5-1b"></a><a id="16648" href="README.html#16648" class="Function">Theorem-5-1b</a> <a id="16661" class="Symbol">=</a> <a id="16663" href="Graded.Usage.Properties.html#96921" class="Function">Graded.Usage.Properties.usage-upper-bound</a>
+
+<a id="16706" class="Comment">-- Theorem 5.2: Decidability of the usage relation.</a>
+
+<a id="Theorem-5-2a"></a><a id="16759" href="README.html#16759" class="Function">Theorem-5-2a</a> <a id="16772" class="Symbol">=</a> <a id="16774" href="Graded.Usage.Decidable.html#22527" class="Function Operator">Graded.Usage.Decidable.⌈⌉▸[_]?′_</a>
+<a id="Theorem-5-2b"></a><a id="16807" href="README.html#16807" class="Function">Theorem-5-2b</a> <a id="16820" class="Symbol">=</a> <a id="16822" href="Graded.Usage.Decidable.html#23394" class="Function Operator">Graded.Usage.Decidable._▸[_]?_</a>
+
+<a id="16854" class="Comment">-- Substitution matrices.</a>
+
+<a id="subst-matrix"></a><a id="16881" href="README.html#16881" class="Function">subst-matrix</a> <a id="16894" class="Symbol">=</a> <a id="16896" href="Graded.Substitution.html#1077" class="Datatype">Graded.Substitution.Substₘ</a>
+
+<a id="16924" class="Comment">-- Multiplication of usage contexts and substitution matrices.</a>
+
+<a id="_&lt;*_"></a><a id="16988" href="README.html#16988" class="Function Operator">_&lt;*_</a> <a id="16993" class="Symbol">=</a> <a id="16995" href="Graded.Substitution.html#1529" class="Function Operator">Graded.Substitution._&lt;*_</a>
+
+<a id="17021" class="Comment">-- Definition 5.3.</a>
+<a id="17040" class="Comment">--</a>
+<a id="17043" class="Comment">-- Compared to the paper, this predicate has been generalised to</a>
+<a id="17108" class="Comment">-- account for modes.</a>
+
+<a id="_▶_"></a><a id="17131" href="README.html#17131" class="Function Operator">_▶_</a> <a id="17135" class="Symbol">=</a> <a id="17137" href="Graded.Substitution.html#2066" class="Function Operator">Graded.Substitution._▶[_]_</a>
+
+<a id="17165" class="Comment">-- Theorem 5.3: Substitution.</a>
+
+<a id="Theorem-5-3"></a><a id="17196" href="README.html#17196" class="Function">Theorem-5-3</a> <a id="17208" class="Symbol">=</a> <a id="17210" href="Graded.Substitution.Properties.html#52312" class="Function">Graded.Substitution.Properties.substₘ-lemma₁</a>
+
+<a id="17256" class="Comment">-- The previous theorem is restricted to a setting with only one mode.</a>
+<a id="17327" class="Comment">-- There is also a more general substitution lemma.</a>
+
+<a id="main-substitution-lemma"></a><a id="17380" href="README.html#17380" class="Function">main-substitution-lemma</a> <a id="17404" class="Symbol">=</a> <a id="17406" href="Graded.Substitution.Properties.html#37106" class="Function">Graded.Substitution.Properties.substₘ-lemma</a>
+
+<a id="17451" class="Comment">-- Theorem 5.4: Subject reduction.</a>
+
+<a id="Theorem-5-4"></a><a id="17487" href="README.html#17487" class="Function">Theorem-5-4</a> <a id="17499" class="Symbol">=</a> <a id="17501" href="Graded.Reduction.Zero-one.html#2305" class="Function">Graded.Reduction.Zero-one.usagePresTerm₀₁</a>
+
+<a id="17544" class="Comment">-- Definition 5.4: Substitution matrix inference.</a>
+
+<a id="∥_∥"></a><a id="17595" href="README.html#17595" class="Function Operator">∥_∥</a> <a id="17599" class="Symbol">=</a> <a id="17601" href="Graded.Substitution.html#2277" class="Function Operator">Graded.Substitution.∥_∥</a>
+
+<a id="17626" class="Comment">-- Theorem 5.5: Principality.</a>
+
+<a id="Theorem-5-5"></a><a id="17657" href="README.html#17657" class="Function">Theorem-5-5</a> <a id="17669" class="Symbol">=</a> <a id="17671" href="Graded.Substitution.Properties.html#60355" class="Function">Graded.Substitution.Properties.subst-calc-correct′</a>
+
+<a id="17723" class="Comment">------------------------------------------------------------------------</a>
+<a id="17796" class="Comment">-- 6: Erasure Case Study</a>
+
+<a id="17822" class="Comment">-- Definition 6.1: Well-behaved zero.</a>
+
+<a id="Has-well-behaved-zero"></a><a id="17861" href="README.html#17861" class="Function">Has-well-behaved-zero</a> <a id="17883" class="Symbol">=</a> <a id="17885" href="Graded.Modality.html#4057" class="Record">Graded.Modality.Has-well-behaved-zero</a>
+
+<a id="17924" class="Comment">-- If the grade semiring has a well-behaved zero then zero is maximal.</a>
+
+<a id="𝟘-maximal"></a><a id="17996" href="README.html#17996" class="Function">𝟘-maximal</a> <a id="18006" class="Symbol">=</a> <a id="18008" href="Graded.Modality.Properties.Has-well-behaved-zero.html#1678" class="Function">Graded.Modality.Properties.Has-well-behaved-zero.𝟘≮</a>
+
+<a id="18061" class="Comment">-- Four grade semiring instances from the paper have well-behaved zeros.</a>
+
+<a id="erasure-has-well-behaved-zero"></a><a id="18135" href="README.html#18135" class="Function">erasure-has-well-behaved-zero</a> <a id="18165" class="Symbol">=</a>
+  <a id="18169" href="Graded.Modality.Instances.Erasure.Modality.html#841" class="Function">Graded.Modality.Instances.Erasure.Modality.erasure-has-well-behaved-zero</a>
+<a id="linearity-has-well-behaved-zero"></a><a id="18242" href="README.html#18242" class="Function">linearity-has-well-behaved-zero</a> <a id="18274" class="Symbol">=</a>
+  <a id="18278" href="Graded.Modality.Instances.Linearity.html#1621" class="Function">Graded.Modality.Instances.Linearity.linearity-has-well-behaved-zero</a>
+<a id="affine-has-well-behaved-zero"></a><a id="18346" href="README.html#18346" class="Function">affine-has-well-behaved-zero</a> <a id="18375" class="Symbol">=</a>
+  <a id="18379" href="Graded.Modality.Instances.Affine.html#7229" class="Function">Graded.Modality.Instances.Affine.affine-has-well-behaved-zero</a>
+<a id="linear-or-affine-has-well-behaved-zero"></a><a id="18441" href="README.html#18441" class="Function">linear-or-affine-has-well-behaved-zero</a> <a id="18480" class="Symbol">=</a>
+  <a id="18484" href="Graded.Modality.Instances.Linear-or-affine.html#17540" class="Function">Graded.Modality.Instances.Linear-or-affine.linear-or-affine-has-well-behaved-zero</a>
+
+<a id="18567" class="Comment">-- The trivial modality does not have a well-behaved zero.</a>
+
+<a id="unit-does-not-have-well-behaved-zero"></a><a id="18627" href="README.html#18627" class="Function">unit-does-not-have-well-behaved-zero</a> <a id="18664" class="Symbol">=</a>
+  <a id="18668" href="Graded.Modality.Instances.Unit.html#5911" class="Function">Graded.Modality.Instances.Unit.¬unit-has-well-behaved-zero</a>
+
+<a id="18728" class="Comment">-- Theorem 6.1: Variable usage.</a>
+
+<a id="Theorem-6-1"></a><a id="18761" href="README.html#18761" class="Function">Theorem-6-1</a> <a id="18773" class="Symbol">=</a>
+  <a id="18777" href="Graded.Usage.Properties.Has-well-behaved-zero.html#1217" class="Function">Graded.Usage.Properties.Has-well-behaved-zero.valid-var-usage</a>
+
+<a id="18840" class="Comment">-- An example: The polymorphic identity function. (The paper uses the</a>
+<a id="18910" class="Comment">-- function &quot;λ⁰λ^ωx₀&quot;, but in the formalization it takes an additional</a>
+<a id="18981" class="Comment">-- argument which is intended to be the universe level of the type</a>
+<a id="19048" class="Comment">-- argument.)</a>
+
+<a id="id"></a><a id="19063" href="README.html#19063" class="Function">id</a> <a id="19066" class="Symbol">=</a> <a id="19068" href="Graded.Erasure.Examples.html#4899" class="Function">Graded.Erasure.Examples.id</a>
+
+<a id="19096" class="Comment">-- The identity function is well-typed.</a>
+
+<a id="⊢id"></a><a id="19137" href="README.html#19137" class="Function">⊢id</a> <a id="19141" class="Symbol">=</a> <a id="19143" href="Graded.Erasure.Examples.html#5072" class="Function">Graded.Erasure.Examples.⊢id</a>
+
+<a id="19172" class="Comment">-- The identity function is well-resourced.</a>
+
+<a id="▸id"></a><a id="19217" href="README.html#19217" class="Function">▸id</a> <a id="19221" class="Symbol">=</a> <a id="19223" href="Graded.Erasure.Examples.html#5361" class="Function">Graded.Erasure.Examples.▸id</a>
+
+<a id="19252" class="Comment">-- The identity function applied to three free variables.</a>
+
+<a id="id-generic"></a><a id="19311" href="README.html#19311" class="Function">id-generic</a> <a id="19322" class="Symbol">=</a> <a id="19324" href="Graded.Erasure.Examples.html#5498" class="Function">Graded.Erasure.Examples.id-generic</a>
+
+<a id="19360" class="Comment">-- The term id-generic is well-typed.</a>
+
+<a id="⊢id-generic"></a><a id="19399" href="README.html#19399" class="Function">⊢id-generic</a> <a id="19411" class="Symbol">=</a> <a id="19413" href="Graded.Erasure.Examples.html#5674" class="Function">Graded.Erasure.Examples.⊢id-generic</a>
+
+<a id="19450" class="Comment">-- The term id-generic is well-resourced.</a>
+
+<a id="▸id-generic"></a><a id="19493" href="README.html#19493" class="Function">▸id-generic</a> <a id="19505" class="Symbol">=</a> <a id="19507" href="Graded.Erasure.Examples.html#6008" class="Function">Graded.Erasure.Examples.▸id-generic</a>
+
+<a id="19544" class="Comment">-- The grammar of the untyped target language.</a>
+<a id="19591" class="Comment">--</a>
+<a id="19594" class="Comment">-- The syntax is well-scoped.</a>
+
+<a id="target"></a><a id="19625" href="README.html#19625" class="Function">target</a> <a id="19632" class="Symbol">=</a> <a id="19634" href="Graded.Erasure.Target.html#1322" class="Datatype">Graded.Erasure.Target.Term</a>
+
+<a id="19662" class="Comment">-- The reduction relation of the target language.</a>
+<a id="19712" class="Comment">--</a>
+<a id="19715" class="Comment">-- In the formalization we only define one reduction relation but</a>
+<a id="19781" class="Comment">-- application are annotated to either be &quot;strict&quot; or &quot;non-strict&quot;. Some</a>
+<a id="19854" class="Comment">-- reduction rules vary depending on this annotation.</a>
+
+<a id="_⇒_"></a><a id="19909" href="README.html#19909" class="Function Operator">_⇒_</a>  <a id="19914" class="Symbol">=</a> <a id="19916" href="Graded.Erasure.Target.html#7364" class="Datatype Operator">Graded.Erasure.Target._⊢_⇒_</a>
+<a id="_⇒*_"></a><a id="19944" href="README.html#19944" class="Function Operator">_⇒*_</a> <a id="19949" class="Symbol">=</a> <a id="19951" href="Graded.Erasure.Target.html#8375" class="Datatype Operator">Graded.Erasure.Target._⊢_⇒*_</a>
+
+<a id="19981" class="Comment">-- Definition 6.2: Extraction.</a>
+<a id="20012" class="Comment">--</a>
+<a id="20015" class="Comment">-- The definition is actually the one given in Section 8.</a>
+
+<a id="_•"></a><a id="20074" href="README.html#20074" class="Function Operator">_•</a> <a id="20077" class="Symbol">=</a> <a id="20079" href="Graded.Erasure.Extraction.html#2112" class="Function">Graded.Erasure.Extraction.erase</a>
+
+<a id="20112" class="Comment">-- The term loop.</a>
+
+<a id="loop"></a><a id="20131" href="README.html#20131" class="Function">loop</a> <a id="20136" class="Symbol">=</a> <a id="20138" href="Graded.Erasure.Target.Non-terminating.html#796" class="Function">Graded.Erasure.Target.Non-terminating.loop</a>
+
+<a id="20182" class="Comment">-- Reduction of loop does not terminate.</a>
+
+<a id="loop-reduces-forever"></a><a id="20224" href="README.html#20224" class="Function">loop-reduces-forever</a> <a id="20245" class="Symbol">=</a>
+  <a id="20249" href="Graded.Erasure.Target.Non-terminating.html#1119" class="Function">Graded.Erasure.Target.Non-terminating.loop-reduces-forever</a>
+
+<a id="20309" class="Comment">-- An example: The identity function applied to ℕ and zero.</a>
+
+<a id="id-ℕ-zero"></a><a id="20370" href="README.html#20370" class="Function">id-ℕ-zero</a> <a id="20380" class="Symbol">=</a> <a id="20382" href="Graded.Erasure.Examples.html#6292" class="Function">Graded.Erasure.Examples.id-ℕ-zero</a>
+
+<a id="20417" class="Comment">-- The term id-ℕ-zero is well-typed.</a>
+
+<a id="⊢id-ℕ-zero"></a><a id="20455" href="README.html#20455" class="Function">⊢id-ℕ-zero</a> <a id="20466" class="Symbol">=</a> <a id="20468" href="Graded.Erasure.Examples.html#6968" class="Function">Graded.Erasure.Examples.⊢id-ℕ-zero</a>
+
+<a id="20504" class="Comment">-- The term id-ℕ-zero is well-resourced.</a>
+
+<a id="▸id-ℕ-zero"></a><a id="20546" href="README.html#20546" class="Function">▸id-ℕ-zero</a> <a id="20557" class="Symbol">=</a> <a id="20559" href="Graded.Erasure.Examples.html#7174" class="Function">Graded.Erasure.Examples.▸id-ℕ-zero</a>
+
+<a id="20595" class="Comment">-- In the non-strict semantics, one of the arguments and the lambda</a>
+<a id="20663" class="Comment">-- gets erased by the extraction function.</a>
+
+<a id="erase-non-strict-id-ℕ-zero"></a><a id="20707" href="README.html#20707" class="Function">erase-non-strict-id-ℕ-zero</a> <a id="20734" class="Symbol">=</a>
+  <a id="20738" href="Graded.Erasure.Examples.html#6727" class="Function">Graded.Erasure.Examples.erase-non-strict-id-ℕ-zero</a>
+
+<a id="20790" class="Comment">-- In the strict semantics, one of the arguments gets erased by the</a>
+<a id="20858" class="Comment">-- extraction function but both lambdas are preserved.</a>
+
+<a id="erase-strict-id-ℕ-zero"></a><a id="20914" href="README.html#20914" class="Function">erase-strict-id-ℕ-zero</a> <a id="20937" class="Symbol">=</a>
+  <a id="20941" href="Graded.Erasure.Examples.html#6452" class="Function">Graded.Erasure.Examples.erase-strict-id-ℕ-zero</a>
+
+<a id="20989" class="Comment">-- It is not safe to remove all erased lambdas in the strict semantics.</a>
+
+<a id="not-safe-to-remove-lambdas"></a><a id="21062" href="README.html#21062" class="Function">not-safe-to-remove-lambdas</a> <a id="21089" class="Symbol">=</a>
+  <a id="21093" href="Graded.Erasure.Consequences.Soundness.html#37393" class="Function">Graded.Erasure.Consequences.Soundness.no-run-time-canonicity-if-strict-and-arguments-removed</a>
+
+<a id="21187" class="Comment">-- Theorem 6.2: Erasure is complete.</a>
+
+<a id="Theorem-6-2"></a><a id="21225" href="README.html#21225" class="Function">Theorem-6-2</a> <a id="21237" class="Symbol">=</a> <a id="21239" href="Graded.Erasure.Extraction.Properties.Usage.html#12975" class="Function">Graded.Erasure.Extraction.Properties.Usage.erased-hasX</a>
+
+<a id="21295" class="Comment">-- The term id-ℕ-zero reduces to zero.</a>
+
+<a id="id-ℕ-zero⇒*zero"></a><a id="21335" href="README.html#21335" class="Function">id-ℕ-zero⇒*zero</a> <a id="21351" class="Symbol">=</a> <a id="21353" href="Graded.Erasure.Examples.html#7330" class="Function">Graded.Erasure.Examples.id-ℕ-zero⇒*zero</a>
+
+<a id="21394" class="Comment">-- The erasure of id-ℕ-zero reduces to zero.</a>
+
+<a id="erase-id-ℕ-zero⇒*zero"></a><a id="21440" href="README.html#21440" class="Function">erase-id-ℕ-zero⇒*zero</a> <a id="21462" class="Symbol">=</a> <a id="21464" href="Graded.Erasure.Examples.html#7556" class="Function">Graded.Erasure.Examples.erase-id-ℕ-zero⇒*zero</a>
+
+<a id="21511" class="Comment">-- The empty context is consitent.</a>
+
+<a id="consistent"></a><a id="21547" href="README.html#21547" class="Function">consistent</a> <a id="21558" class="Symbol">=</a> <a id="21560" href="Definition.Typed.Consequences.Canonicity.html#14587" class="Function">Definition.Typed.Consequences.Canonicity.¬Empty</a>
+
+<a id="21609" class="Comment">-- Definition 6.3: The logical relation for types.</a>
+
+<a id="_⊨_"></a><a id="21661" href="README.html#21661" class="Function Operator">_⊨_</a> <a id="21665" class="Symbol">=</a> <a id="21667" href="Definition.LogicalRelation.Simplified.html#3568" class="Datatype Operator">Definition.LogicalRelation.Simplified._⊨_</a>
+
+<a id="21710" class="Comment">-- Theorem 6.3: Type reducibility.</a>
+
+<a id="Theorem-6-3"></a><a id="21746" href="README.html#21746" class="Function">Theorem-6-3</a> <a id="21758" class="Symbol">=</a> <a id="21760" href="Definition.LogicalRelation.Simplified.html#6549" class="Function">Definition.LogicalRelation.Simplified.⊢→⊨</a>
+
+<a id="21803" class="Comment">-- Definition 6.5: Erasure logical relation.</a>
+<a id="21848" class="Comment">--</a>
+<a id="21851" class="Comment">-- For Σ-types the presentation is different from that in the paper to</a>
+<a id="21922" class="Comment">-- account for the possibility to erase the first component, which is</a>
+<a id="21992" class="Comment">-- added in Section 8. For the language treated in Section 6 one can</a>
+<a id="22061" class="Comment">-- restrict attention to Σ-types of the form Σ_k,1^q A B.</a>
+<a id="22119" class="Comment">--</a>
+<a id="22122" class="Comment">-- In the paper we fix a well-formed, consistent context Δ₀. In the</a>
+<a id="22190" class="Comment">-- formalization this is partly implemented through module parameters.</a>
+
+<a id="_®_∷_/_"></a><a id="22262" href="README.html#22262" class="Function Operator">_®_∷_/_</a> <a id="22270" class="Symbol">=</a> <a id="22272" href="Graded.Erasure.LogicalRelation.html#2694" class="Function Operator">Graded.Erasure.LogicalRelation._®_∷_/_</a>
+
+<a id="22312" class="Comment">-- The logical relation for natural numbers.</a>
+<a id="22357" class="Comment">--</a>
+<a id="22360" class="Comment">-- In the paper this is written with ℕ as a subscript.</a>
+
+<a id="_®ℕ_"></a><a id="22416" href="README.html#22416" class="Function Operator">_®ℕ_</a> <a id="22421" class="Symbol">=</a> <a id="22423" href="Graded.Erasure.LogicalRelation.html#1620" class="Datatype Operator">Graded.Erasure.LogicalRelation._®_∷ℕ</a>
+
+<a id="22461" class="Comment">-- Well-typed substitutions.</a>
+
+<a id="_⊢ˢ_∷_"></a><a id="22491" href="README.html#22491" class="Function Operator">_⊢ˢ_∷_</a> <a id="22498" class="Symbol">=</a> <a id="22500" href="Definition.Typed.Substitution.Primitive.Primitive.html#4482" class="Datatype Operator">Definition.Typed.Substitution._⊢ˢ_∷_</a>
+
+<a id="22538" class="Comment">-- Definition 6.5: Substitution logical relation.</a>
+<a id="22588" class="Comment">--</a>
+<a id="22591" class="Comment">-- The current definition does not take the same arguments as the</a>
+<a id="22657" class="Comment">-- definition in the paper: a mode has been added.</a>
+
+<a id="_®_∷[_]_◂_"></a><a id="22709" href="README.html#22709" class="Function Operator">_®_∷[_]_◂_</a> <a id="22720" class="Symbol">=</a> <a id="22722" href="Graded.Erasure.LogicalRelation.Hidden.html#16616" class="Function Operator">Graded.Erasure.LogicalRelation.Hidden._®_∷[_]_◂_</a>
+
+<a id="22772" class="Comment">-- Definition 6.6: Validity.</a>
+<a id="22801" class="Comment">--</a>
+<a id="22804" class="Comment">-- The current definition does not take the same arguments as the</a>
+<a id="22870" class="Comment">-- definition in the paper: a mode has been added.</a>
+
+<a id="_▸_⊩ʳ_∷[_]_"></a><a id="22922" href="README.html#22922" class="Function Operator">_▸_⊩ʳ_∷[_]_</a> <a id="22934" class="Symbol">=</a> <a id="22936" href="Graded.Erasure.LogicalRelation.Hidden.html#17166" class="Function Operator">Graded.Erasure.LogicalRelation.Hidden._▸_⊩ʳ_∷[_]_</a>
+
+<a id="22987" class="Comment">-- Theorem 6.4: Closure under expansion.</a>
+
+<a id="Theorem-6-4"></a><a id="23029" href="README.html#23029" class="Function">Theorem-6-4</a> <a id="23041" class="Symbol">=</a> <a id="23043" href="Graded.Erasure.LogicalRelation.Reduction.html#5910" class="Function">Graded.Erasure.LogicalRelation.Reduction.redSubstTerm*</a>
+
+<a id="23099" class="Comment">-- Theorem 6.5: Subsumption.</a>
+
+<a id="Theorem-6-5a"></a><a id="23129" href="README.html#23129" class="Function">Theorem-6-5a</a> <a id="23142" class="Symbol">=</a>
+  <a id="23146" href="Graded.Erasure.LogicalRelation.Hidden.html#22042" class="Function">Graded.Erasure.LogicalRelation.Hidden.subsumption-®∷[∣]◂</a>
+<a id="Theorem-6-5b"></a><a id="23203" href="README.html#23203" class="Function">Theorem-6-5b</a> <a id="23216" class="Symbol">=</a>
+  <a id="23220" href="Graded.Erasure.LogicalRelation.Hidden.html#23341" class="Function">Graded.Erasure.LogicalRelation.Hidden.subsumption-▸⊩ʳ∷[]</a>
+
+<a id="23278" class="Comment">-- Theorem 6.6: Fundamental lemma.</a>
+
+<a id="fundamental"></a><a id="23314" href="README.html#23314" class="Function">fundamental</a> <a id="23326" class="Symbol">=</a>
+  <a id="23330" href="Graded.Erasure.LogicalRelation.Fundamental.html#22308" class="Function">Graded.Erasure.LogicalRelation.Fundamental.Fundamental.fundamental</a>
+
+<a id="23398" class="Comment">-- Theorem 6.7: Erased substitutions.</a>
+
+<a id="Theorem-6-7"></a><a id="23437" href="README.html#23437" class="Function">Theorem-6-7</a> <a id="23449" class="Symbol">=</a> <a id="23451" href="Graded.Erasure.LogicalRelation.Hidden.html#26974" class="Function">Graded.Erasure.LogicalRelation.Hidden.®∷[]◂𝟘ᶜ</a>
+
+<a id="23498" class="Comment">-- Theorem 6.8: Logical erasure soundness</a>
+
+<a id="Theorem-6-8"></a><a id="23541" href="README.html#23541" class="Function">Theorem-6-8</a> <a id="23553" class="Symbol">=</a>
+  <a id="23557" href="Graded.Erasure.LogicalRelation.Fundamental.html#24615" class="Function">Graded.Erasure.LogicalRelation.Fundamental.Fundamental.fundamentalErased</a>
+
+<a id="23631" class="Comment">-- Extended reduction relations.</a>
+<a id="23664" class="Comment">--</a>
+<a id="23667" class="Comment">-- Note that the extended relation for the target language is used in</a>
+<a id="23737" class="Comment">-- the statement of soundness of extraction when terms are extracted</a>
+<a id="23806" class="Comment">-- to terms with non-strict applications, but not when terms are</a>
+<a id="23871" class="Comment">-- extracted to terms with strict applications.</a>
+
+<a id="_⊢_⇒ˢ_∷ℕ"></a><a id="23920" href="README.html#23920" class="Function Operator">_⊢_⇒ˢ_∷ℕ</a>  <a id="23930" class="Symbol">=</a> <a id="23932" href="Graded.Erasure.SucRed.html#1436" class="Datatype Operator">Graded.Erasure.SucRed._⊢_⇒ˢ_∷ℕ</a>
+<a id="_⊢_⇒ˢ*_∷ℕ"></a><a id="23963" href="README.html#23963" class="Function Operator">_⊢_⇒ˢ*_∷ℕ</a> <a id="23973" class="Symbol">=</a> <a id="23975" href="Graded.Erasure.SucRed.html#1696" class="Datatype Operator">Graded.Erasure.SucRed._⊢_⇒ˢ*_∷ℕ</a>
+<a id="_⇒ˢ_"></a><a id="24007" href="README.html#24007" class="Function Operator">_⇒ˢ_</a>      <a id="24017" class="Symbol">=</a> <a id="24019" href="Graded.Erasure.SucRed.html#6044" class="Datatype Operator">Graded.Erasure.SucRed._⊢_⇒ˢ_</a>
+<a id="_⇒ˢ*_"></a><a id="24048" href="README.html#24048" class="Function Operator">_⇒ˢ*_</a>     <a id="24058" class="Symbol">=</a> <a id="24060" href="Graded.Erasure.SucRed.html#6303" class="Datatype Operator">Graded.Erasure.SucRed._⊢_⇒ˢ*_</a>
+
+<a id="24091" class="Comment">-- Theorem 6.9: Operational erasure soundness.</a>
+<a id="24138" class="Comment">--</a>
+<a id="24141" class="Comment">-- The assumption that erased matches are not allowed for weak Σ-types</a>
+<a id="24212" class="Comment">-- (unless the context is empty) is expressed in a different way:</a>
+<a id="24278" class="Comment">-- erased matches are actually allowed if 1 = 0. However, another</a>
+<a id="24344" class="Comment">-- assumption is that the grade semiring has a well-behaved zero, which</a>
+<a id="24416" class="Comment">-- implies that 1 ≠ 0.</a>
+
+<a id="soundness"></a><a id="24440" href="README.html#24440" class="Function">soundness</a> <a id="24450" class="Symbol">=</a> <a id="24452" href="Graded.Erasure.Consequences.Soundness.html#6067" class="Function">Graded.Erasure.Consequences.Soundness.Soundness.soundness-ℕ</a>
+
+<a id="24513" class="Comment">------------------------------------------------------------------------</a>
+<a id="24586" class="Comment">-- 7: Discussion</a>
+
+<a id="24604" class="Comment">------------------------------------------------------------------------</a>
+<a id="24677" class="Comment">-- 7.1: Usage counting for the natural number eliminator</a>
+
+<a id="24735" class="Comment">-- The erasure semiring has only one lawful definition of the nr</a>
+<a id="24800" class="Comment">-- function.</a>
+
+<a id="erasure-nr-unique′"></a><a id="24814" href="README.html#24814" class="Function">erasure-nr-unique′</a> <a id="24833" class="Symbol">=</a>
+  <a id="24837" href="Graded.Modality.Instances.Erasure.Properties.html#9450" class="Function">Graded.Modality.Instances.Erasure.Properties.nr-unique</a>
+
+<a id="24893" class="Comment">-- An nr function for the linearity grade semiring that does not capture</a>
+<a id="24966" class="Comment">-- linearity.</a>
+
+<a id="linearity-bad-nr"></a><a id="24981" href="README.html#24981" class="Function">linearity-bad-nr</a> <a id="24998" class="Symbol">=</a>
+  <a id="25002" href="Graded.Modality.Instances.Zero-one-many.html#33958" class="Function">Graded.Modality.Instances.Zero-one-many.zero-one-many-greatest-star-nr</a>
+
+<a id="25074" class="Comment">-- Addition for natural numbers.</a>
+
+<a id="plus"></a><a id="25108" href="README.html#25108" class="Function">plus</a> <a id="25113" class="Symbol">=</a> <a id="25115" href="Definition.Untyped.Nat.html#1374" class="Function">Definition.Untyped.Nat.plus′</a>
+
+<a id="25145" class="Comment">-- With the bad nr function, adding two different variables count both</a>
+<a id="25216" class="Comment">-- as being used ω times.</a>
+
+<a id="▸plus′-x₀-x₁"></a><a id="25243" href="README.html#25243" class="Function">▸plus′-x₀-x₁</a> <a id="25256" class="Symbol">=</a>
+  <a id="25260" href="Graded.Modality.Instances.Linearity.Examples.Bad.Nr.html#2961" class="Function">Graded.Modality.Instances.Linearity.Examples.Bad.Nr.▸plus′-x₀-x₁</a>
+
+<a id="25326" class="Comment">-- With the bad nr function, adding a variables to itself counts it as</a>
+<a id="25397" class="Comment">-- being used linearly.</a>
+
+<a id="▸plus′-x₀-x₀"></a><a id="25422" href="README.html#25422" class="Function">▸plus′-x₀-x₀</a> <a id="25435" class="Symbol">=</a>
+  <a id="25439" href="Graded.Modality.Instances.Linearity.Examples.Bad.Nr.html#3118" class="Function">Graded.Modality.Instances.Linearity.Examples.Bad.Nr.▸plus′-x₀-x₀</a>
+
+<a id="25505" class="Comment">-- The bad nr function is the greatest &quot;natrec-star&quot; operator.</a>
+
+<a id="nr-greatest-⊛"></a><a id="25569" href="README.html#25569" class="Function">nr-greatest-⊛</a> <a id="25583" class="Symbol">=</a> <a id="25585" href="Graded.Modality.Instances.Zero-one-many.html#26135" class="Function">Graded.Modality.Instances.Zero-one-many.⊛-greatest</a>
+
+<a id="25637" class="Comment">-- An alternative usage rule for natrec does not support usage</a>
+<a id="25700" class="Comment">-- inference.</a>
+<a id="25714" class="Comment">--</a>
+<a id="25717" class="Comment">-- The inference function defined in Definition 5.2 is defined under the</a>
+<a id="25790" class="Comment">-- assumption that the property Natrec-mode-supports-usage-inference</a>
+<a id="25859" class="Comment">-- holds. This property holds if the usage rule for natrec with nr</a>
+<a id="25926" class="Comment">-- functions is used. If the one with lower bounds are used, the</a>
+<a id="25991" class="Comment">-- grade semiring is required to satisfy an additional property.</a>
+
+<a id="no-inference-without-nr"></a><a id="26057" href="README.html#26057" class="Function">no-inference-without-nr</a> <a id="26081" class="Symbol">=</a>
+  <a id="26085" href="Configuration-types.Natrec.html#1630" class="Datatype">Configuration-types.Natrec.Natrec-mode-supports-usage-inference</a>
+
+<a id="26150" class="Comment">-- An nr function for the affine types semiring.</a>
+
+<a id="affine-nr"></a><a id="26200" href="README.html#26200" class="Function">affine-nr</a> <a id="26210" class="Symbol">=</a> <a id="26212" href="Graded.Modality.Instances.Zero-one-many.html#37407" class="Function">Graded.Modality.Instances.Zero-one-many.nr</a>
+
+<a id="26256" class="Comment">-- An nr function for the linear types semiring.</a>
+
+<a id="linear-nr"></a><a id="26306" href="README.html#26306" class="Function">linear-nr</a> <a id="26316" class="Symbol">=</a> <a id="26318" href="Graded.Modality.Instances.Zero-one-many.html#37407" class="Function">Graded.Modality.Instances.Zero-one-many.nr</a>
+
+<a id="26362" class="Comment">-- An nr function for the linear and affine types semiring.</a>
+
+<a id="linear-or-affine-nr"></a><a id="26423" href="README.html#26423" class="Function">linear-or-affine-nr</a> <a id="26443" class="Symbol">=</a> <a id="26445" href="Graded.Modality.Instances.Linear-or-affine.html#42449" class="Function">Graded.Modality.Instances.Linear-or-affine.nr</a>
+
+<a id="26492" class="Comment">------------------------------------------------------------------------</a>
+<a id="26565" class="Comment">-- 7.2: Erased matches</a>
+
+<a id="26589" class="Comment">-- Theorem 7.1: Canonicity.</a>
+<a id="26617" class="Comment">--</a>
+<a id="26620" class="Comment">-- Instead of the assumption &quot;erased matches are not allowed for weak</a>
+<a id="26690" class="Comment">-- Σ-types&quot; the theorem uses the assumption &quot;either (the grade semiring</a>
+<a id="26762" class="Comment">-- is non-trivial implies that erased matches are not allowed for weak</a>
+<a id="26833" class="Comment">-- Σ-types, weak unit types, and identity types) or the context is</a>
+<a id="26900" class="Comment">-- empty&quot;. However, note that another assumption is that the grade</a>
+<a id="26967" class="Comment">-- semiring has a well-behaved zero, which implies that 1 ≠ 0.</a>
+
+<a id="Theorem-7-1"></a><a id="27031" href="README.html#27031" class="Function">Theorem-7-1</a> <a id="27043" class="Symbol">=</a>
+  <a id="27047" href="Graded.Erasure.Consequences.Soundness.html#6870" class="Function">Graded.Erasure.Consequences.Soundness.Soundness.soundness-ℕ-only-source</a>
+
+<a id="27120" class="Comment">-- If (certain kinds of) erased matches are allowed for weak Σ-types,</a>
+<a id="27190" class="Comment">-- and additionally some Σ-types are allowed, then there is a</a>
+<a id="27252" class="Comment">-- counterexample to Theorem 7.1 without the assumption &quot;erased</a>
+<a id="27316" class="Comment">-- matches are not allowed unless the context is empty&quot;.</a>
+
+<a id="counterexample₁"></a><a id="27374" href="README.html#27374" class="Function">counterexample₁</a> <a id="27390" class="Symbol">=</a>
+  <a id="27394" href="Graded.Erasure.Consequences.Soundness.html#10228" class="Function">Graded.Erasure.Consequences.Soundness.soundness-ℕ-only-source-counterexample₁</a>
+
+<a id="27473" class="Comment">-- The above counterexample is not a counterexample to canonicity for</a>
+<a id="27543" class="Comment">-- the target language.</a>
+
+<a id="not-counterexample"></a><a id="27568" href="README.html#27568" class="Function">not-counterexample</a> <a id="27587" class="Symbol">=</a>
+  <a id="27591" href="Graded.Erasure.Consequences.Soundness.html#28213" class="Function">Graded.Erasure.Consequences.Soundness.soundness-ℕ-only-target-not-counterexample₁</a>
+
+<a id="27674" class="Comment">-- If (certain kinds of) erased matches are allowed for weak Σ-types,</a>
+<a id="27744" class="Comment">-- and additionally some Σ-types are allowed, then one cannot prove a</a>
+<a id="27814" class="Comment">-- variant of the fundamental lemma (Theorem 6.12) without the</a>
+<a id="27877" class="Comment">-- assumption &quot;erased matches are not allowed or the context is empty&quot;</a>
+<a id="27948" class="Comment">-- (assuming that Agda is consistent).</a>
+
+<a id="counterexample₂"></a><a id="27988" href="README.html#27988" class="Function">counterexample₂</a> <a id="28004" class="Symbol">=</a>
+  <a id="28008" href="Graded.Erasure.LogicalRelation.Fundamental.Counterexample.html#4235" class="Function">Graded.Erasure.LogicalRelation.Fundamental.Counterexample.negation-of-fundamental-lemma-with-erased-matches₁</a>
+
+<a id="28118" class="Comment">------------------------------------------------------------------------</a>
+<a id="28191" class="Comment">-- 7.3: Unit types</a>
+
+
+<a id="28212" class="Comment">-- The typing rules and reduction relation extended with the two unit</a>
+<a id="28282" class="Comment">-- types.</a>
+
+<a id="_⊢″_"></a><a id="28293" href="README.html#28293" class="Function Operator">_⊢″_</a>     <a id="28302" class="Symbol">=</a> <a id="28304" href="Definition.Typed.html#2645" class="Datatype Operator">Definition.Typed._⊢_</a>
+<a id="_⊢″_∷_"></a><a id="28325" href="README.html#28325" class="Function Operator">_⊢″_∷_</a>   <a id="28334" class="Symbol">=</a> <a id="28336" href="Definition.Typed.html#3196" class="Datatype Operator">Definition.Typed._⊢_∷_</a>
+<a id="_⊢″_≡_"></a><a id="28359" href="README.html#28359" class="Function Operator">_⊢″_≡_</a>   <a id="28368" class="Symbol">=</a> <a id="28370" href="Definition.Typed.html#8782" class="Datatype Operator">Definition.Typed._⊢_≡_</a>
+<a id="_⊢″_≡_∷_"></a><a id="28393" href="README.html#28393" class="Function Operator">_⊢″_≡_∷_</a> <a id="28402" class="Symbol">=</a> <a id="28404" href="Definition.Typed.html#9724" class="Datatype Operator">Definition.Typed._⊢_≡_∷_</a>
+<a id="_⊢″_⇒_∷_"></a><a id="28429" href="README.html#28429" class="Function Operator">_⊢″_⇒_∷_</a> <a id="28438" class="Symbol">=</a> <a id="28440" href="Definition.Typed.html#21275" class="Datatype Operator">Definition.Typed._⊢_⇒_∷_</a>
+
+<a id="28466" class="Comment">-- The usage relation extended with the two unit types.</a>
+
+<a id="_▸′_"></a><a id="28523" href="README.html#28523" class="Function Operator">_▸′_</a> <a id="28528" class="Symbol">=</a> <a id="28530" href="Graded.Usage.html#9654" class="Datatype Operator">Graded.Usage._▸[_]_</a>
+
+<a id="28551" class="Comment">-- A variant of emptyrec</a>
+
+<a id="emptyrec-sink"></a><a id="28577" href="README.html#28577" class="Function">emptyrec-sink</a> <a id="28591" class="Symbol">=</a> <a id="28593" href="Definition.Untyped.Empty.html#800" class="Function">Definition.Untyped.Empty.emptyrec-sink</a>
+
+<a id="28633" class="Comment">-- A usage rule for emptyrec-sink.</a>
+
+<a id="▸emptyrec-sink"></a><a id="28669" href="README.html#28669" class="Function">▸emptyrec-sink</a> <a id="28684" class="Symbol">=</a> <a id="28686" href="Graded.Derived.Empty.html#1064" class="Function">Graded.Derived.Empty.▸emptyrec-sink</a>
+
+<a id="28723" class="Comment">-- A counterexample for erasure soundness in the presence of erased</a>
+<a id="28791" class="Comment">-- matches for the weak unit type.</a>
+
+<a id="counterexample₃"></a><a id="28827" href="README.html#28827" class="Function">counterexample₃</a> <a id="28843" class="Symbol">=</a>
+  <a id="28847" href="Graded.Erasure.Consequences.Soundness.html#20145" class="Function">Graded.Erasure.Consequences.Soundness.soundness-ℕ-only-source-counterexample₅</a>
+
+<a id="28926" class="Comment">------------------------------------------------------------------------</a>
+<a id="28999" class="Comment">-- 7.4: Information flow interpretation</a>
+
+<a id="29040" class="Comment">-- A non-interference result.</a>
+
+<a id="non-interference"></a><a id="29071" href="README.html#29071" class="Function">non-interference</a> <a id="29088" class="Symbol">=</a>
+  <a id="29092" href="Graded.Erasure.Consequences.Non-interference.html#1838" class="Function">Graded.Erasure.Consequences.Non-interference.non-interference</a>
+
+<a id="29155" class="Comment">-- If division by q is supported, then p / q is the least r such that</a>
+<a id="29225" class="Comment">-- p ≤ q · r, and _/ q is monotone.</a>
+
+<a id="/-least"></a><a id="29262" href="README.html#29262" class="Function">/-least</a>    <a id="29273" class="Symbol">=</a> <a id="29275" href="Graded.Modality.Properties.Division.html#7624" class="Function">Graded.Modality.Properties.Division./-least-≤·</a>
+<a id="/-monotone"></a><a id="29322" href="README.html#29322" class="Function">/-monotone</a> <a id="29333" class="Symbol">=</a> <a id="29335" href="Graded.Modality.Properties.Division.html#8138" class="Function">Graded.Modality.Properties.Division./-monotoneˡ′</a>
+
+<a id="29385" class="Comment">-- The total order L ≤ M ≤ H.</a>
+
+<a id="L≤M≤H"></a><a id="29416" href="README.html#29416" class="Function">L≤M≤H</a> <a id="29422" class="Symbol">=</a> <a id="29424" href="Graded.Modality.Instances.Information-flow.html#4072" class="Function">Graded.Modality.Instances.Information-flow.L≤M≤H</a>
+
+<a id="29474" class="Comment">-- Division laws.</a>
+
+<a id="/𝟙≡"></a><a id="29493" href="README.html#29493" class="Function">/𝟙≡</a>  <a id="29498" class="Symbol">=</a> <a id="29500" href="Graded.Modality.Properties.Division.html#8419" class="Function">Graded.Modality.Properties.Division./𝟙≡′</a>
+<a id="/𝟘≡𝟙"></a><a id="29541" href="README.html#29541" class="Function">/𝟘≡𝟙</a> <a id="29546" class="Symbol">=</a> <a id="29548" href="Graded.Modality.Properties.Division.html#8671" class="Function">Graded.Modality.Properties.Division./𝟘≡𝟙′</a>
+<a id="/≡𝟙"></a><a id="29590" href="README.html#29590" class="Function">/≡𝟙</a>  <a id="29595" class="Symbol">=</a> <a id="29597" href="Graded.Modality.Properties.Division.html#8957" class="Function">Graded.Modality.Properties.Division./≡𝟙′</a>
+<a id="𝟙/≡𝟙"></a><a id="29638" href="README.html#29638" class="Function">𝟙/≡𝟙</a> <a id="29643" class="Symbol">=</a> <a id="29645" href="Graded.Modality.Properties.Division.html#9179" class="Function">Graded.Modality.Properties.Division.𝟙/≡𝟙′</a>
+<a id="𝟘/≡𝟘"></a><a id="29687" href="README.html#29687" class="Function">𝟘/≡𝟘</a> <a id="29692" class="Symbol">=</a> <a id="29694" href="Graded.Modality.Properties.Division.html#9428" class="Function">Graded.Modality.Properties.Division.𝟘/≡𝟘′</a>
+
+<a id="29737" class="Comment">------------------------------------------------------------------------</a>
+<a id="29810" class="Comment">-- 8: Extension: Modes and Graded Σ-types</a>
+
+<a id="29853" class="Comment">-- Modes.</a>
+<a id="29863" class="Comment">--</a>
+<a id="29866" class="Comment">-- The mode 1_M is denoted by 𝟙ᵐ. One can choose whether to allow or</a>
+<a id="29935" class="Comment">-- disallow 0_M. If 0_M is allowed, then it is represented by</a>
+<a id="29997" class="Comment">-- applications of the constructor 𝟘ᵐ: this constructor takes an</a>
+<a id="30062" class="Comment">-- argument which indicates that 0_M is allowed.</a>
+<a id="30111" class="Comment">--</a>
+<a id="30114" class="Comment">-- Note that for the definitions and theorems in Section 8 a grade</a>
+<a id="30181" class="Comment">-- semiring for which 0_M is allowed should be used.</a>
+
+<a id="Mode"></a><a id="30235" href="README.html#30235" class="Function">Mode</a> <a id="30240" class="Symbol">=</a> <a id="30242" href="Graded.Mode.Instances.Zero-one.html#1900" class="Datatype">Graded.Mode.Instances.Zero-one.Mode</a>
+
+<a id="30279" class="Comment">-- Translating modes to grades.</a>
+<a id="30311" class="Comment">--</a>
+<a id="30314" class="Comment">-- In the paper this function is denoted by an overline.</a>
+
+<a id="⌜_⌝"></a><a id="30372" href="README.html#30372" class="Function Operator">⌜_⌝</a> <a id="30376" class="Symbol">=</a> <a id="30378" href="Graded.Mode.Instances.Zero-one.html#5739" class="Function Operator">Graded.Mode.Instances.Zero-one.⌜_⌝</a>
+
+<a id="30414" class="Comment">-- Translating grades to modes.</a>
+<a id="30446" class="Comment">--</a>
+<a id="30449" class="Comment">-- In the paper this function is denoted by an underline.</a>
+
+<a id="⌞_⌟"></a><a id="30508" href="README.html#30508" class="Function Operator">⌞_⌟</a> <a id="30512" class="Symbol">=</a> <a id="30514" href="Graded.Mode.Instances.Zero-one.html#6074" class="Function Operator">Graded.Mode.Instances.Zero-one.⌞_⌟</a>
+
+<a id="30550" class="Comment">-- Scaling modes by grades.</a>
+
+<a id="_⊙_"></a><a id="30579" href="README.html#30579" class="Function Operator">_⊙_</a> <a id="30583" class="Symbol">=</a> <a id="30585" href="Graded.Mode.html#3282" class="Function Operator">Graded.Mode.Instances.Zero-one._ᵐ·_</a>
+
+<a id="30622" class="Comment">-- The syntax, the type system, and the reduction relations.</a>
+
+<a id="grammar′"></a><a id="30684" href="README.html#30684" class="Function">grammar′</a>  <a id="30694" class="Symbol">=</a> <a id="30696" href="Definition.Untyped.html#1210" class="Function">Definition.Untyped.Term</a>
+<a id="⊢′_"></a><a id="30720" href="README.html#30720" class="Function Operator">⊢′_</a>       <a id="30730" class="Symbol">=</a> <a id="30732" href="Definition.Typed.html#2556" class="Function Operator">Definition.Typed.⊢_</a>
+<a id="_⊢′_"></a><a id="30752" href="README.html#30752" class="Function Operator">_⊢′_</a>      <a id="30762" class="Symbol">=</a> <a id="30764" href="Definition.Typed.html#2645" class="Datatype Operator">Definition.Typed._⊢_</a>
+<a id="_⊢′_∷_"></a><a id="30785" href="README.html#30785" class="Function Operator">_⊢′_∷_</a>    <a id="30795" class="Symbol">=</a> <a id="30797" href="Definition.Typed.html#3196" class="Datatype Operator">Definition.Typed._⊢_∷_</a>
+<a id="_⊢′_≡_"></a><a id="30820" href="README.html#30820" class="Function Operator">_⊢′_≡_</a>    <a id="30830" class="Symbol">=</a> <a id="30832" href="Definition.Typed.html#8782" class="Datatype Operator">Definition.Typed._⊢_≡_</a>
+<a id="_⊢′_≡_∷_"></a><a id="30855" href="README.html#30855" class="Function Operator">_⊢′_≡_∷_</a>  <a id="30865" class="Symbol">=</a> <a id="30867" href="Definition.Typed.html#9724" class="Datatype Operator">Definition.Typed._⊢_≡_∷_</a>
+<a id="_∷_∈′_"></a><a id="30892" href="README.html#30892" class="Function Operator">_∷_∈′_</a>    <a id="30902" class="Symbol">=</a> <a id="30904" href="Definition.Typed.html#1290" class="Datatype Operator">Definition.Typed._∷_∈_</a>
+<a id="_⊢′_⇒_"></a><a id="30927" href="README.html#30927" class="Function Operator">_⊢′_⇒_</a>    <a id="30937" class="Symbol">=</a> <a id="30939" href="Definition.Typed.html#28459" class="Datatype Operator">Definition.Typed._⊢_⇒_</a>
+<a id="_⊢′_⇒_∷_"></a><a id="30962" href="README.html#30962" class="Function Operator">_⊢′_⇒_∷_</a>  <a id="30972" class="Symbol">=</a> <a id="30974" href="Definition.Typed.html#21275" class="Datatype Operator">Definition.Typed._⊢_⇒_∷_</a>
+<a id="_⊢′_⇒*_"></a><a id="30999" href="README.html#30999" class="Function Operator">_⊢′_⇒*_</a>   <a id="31009" class="Symbol">=</a> <a id="31011" href="Definition.Typed.html#28897" class="Datatype Operator">Definition.Typed._⊢_⇒*_</a>
+<a id="_⊢′_⇒*_∷_"></a><a id="31035" href="README.html#31035" class="Function Operator">_⊢′_⇒*_∷_</a> <a id="31045" class="Symbol">=</a> <a id="31047" href="Definition.Typed.html#28640" class="Datatype Operator">Definition.Typed._⊢_⇒*_∷_</a>
+
+<a id="31074" class="Comment">-- Definition 8.1: Moded grading.</a>
+<a id="31108" class="Comment">--</a>
+<a id="31111" class="Comment">-- In the paper the mode is written as a superscript instead of within</a>
+<a id="31182" class="Comment">-- brackets.</a>
+
+<a id="_▸[_]_"></a><a id="31196" href="README.html#31196" class="Function Operator">_▸[_]_</a> <a id="31203" class="Symbol">=</a> <a id="31205" href="Graded.Usage.html#9654" class="Datatype Operator">Graded.Usage._▸[_]_</a>
+
+<a id="31226" class="Comment">-- A term t is well-resourced with respect to the zero usage context</a>
+<a id="31295" class="Comment">-- and the zero mode exactly when all subterms of the form</a>
+<a id="31354" class="Comment">-- prodrec_r,p^q A u v and emptyrec_p A u in t are allowed (and some</a>
+<a id="31423" class="Comment">-- other conditions, related to term formers not discussed in the paper,</a>
+<a id="31496" class="Comment">-- hold).</a>
+
+<a id="𝟘ᶜ▸[𝟘ᵐ]⇔"></a><a id="31507" href="README.html#31507" class="Function">𝟘ᶜ▸[𝟘ᵐ]⇔</a> <a id="31516" class="Symbol">=</a> <a id="31518" href="Graded.Usage.Restrictions.Satisfied.html#35792" class="Function">Graded.Usage.Restrictions.Satisfied.𝟘ᶜ▸[𝟘ᵐ]⇔</a>
+
+<a id="31564" class="Comment">-- Theorem 8.1: Moded subject reduction.</a>
+
+<a id="Theorem-8-1"></a><a id="31606" href="README.html#31606" class="Function">Theorem-8-1</a> <a id="31618" class="Symbol">=</a> <a id="31620" href="Graded.Reduction.Zero-one.html#2305" class="Function">Graded.Reduction.Zero-one.usagePresTerm₀₁</a>
+
+<a id="31663" class="Comment">-- The extraction function.</a>
+
+<a id="_•′"></a><a id="31692" href="README.html#31692" class="Function Operator">_•′</a> <a id="31696" class="Symbol">=</a> <a id="31698" href="Graded.Erasure.Extraction.html#2112" class="Function">Graded.Erasure.Extraction.erase</a>
+
+<a id="31731" class="Comment">-- Theorem 8.2: Operational erasure soundness.</a>
+<a id="31778" class="Comment">--</a>
+<a id="31781" class="Comment">-- The assumption that erased matches are not allowed for weak Σ-types</a>
+<a id="31852" class="Comment">-- (unless the context is empty) is expressed in a different way:</a>
+<a id="31918" class="Comment">-- erased matches are actually allowed if 1 = 0. However, another</a>
+<a id="31984" class="Comment">-- assumption is that the grade semiring has a well-behaved zero, which</a>
+<a id="32056" class="Comment">-- implies that 1 ≠ 0.</a>
+
+<a id="Theorem-8-2"></a><a id="32080" href="README.html#32080" class="Function">Theorem-8-2</a> <a id="32092" class="Symbol">=</a>
+  <a id="32096" href="Graded.Erasure.Consequences.Soundness.html#6067" class="Function">Graded.Erasure.Consequences.Soundness.Soundness.soundness-ℕ</a>
+
+<a id="32157" class="Comment">-- A definition of η-long normal forms.</a>
+
+<a id="_⊢nf_∷_"></a><a id="32198" href="README.html#32198" class="Function Operator">_⊢nf_∷_</a> <a id="32206" class="Symbol">=</a> <a id="32208" href="Definition.Typed.Eta-long-normal-form.html#3249" class="Datatype Operator">Definition.Typed.Eta-long-normal-form._⊢nf_∷_</a>
+
+<a id="32255" class="Comment">-- If &quot;Π 𝟙 , r&quot; and &quot;Σₚ p , q&quot; are allowed, then the identity function</a>
+<a id="32326" class="Comment">-- lam 𝟙 (var x0) has type</a>
+<a id="32353" class="Comment">-- Π 𝟙 , r ▷ Σₚ p , q ▷ ℕ ▹ ℕ ▹ Σₚ p , q ▷ ℕ ▹ ℕ, is well-resourced in</a>
+<a id="32424" class="Comment">-- the empty context, and is definitionally equal to the η-long normal</a>
+<a id="32495" class="Comment">-- form lam 𝟙 (prodₚ p (fst p (var x0)) (snd p (var x0))). However,</a>
+<a id="32563" class="Comment">-- this η-long normal form is well-resourced in the empty context if</a>
+<a id="32632" class="Comment">-- and only if either p is 𝟙, or p is 𝟘, 𝟘ᵐ is allowed, and 𝟙 ≤ 𝟘.</a>
+
+<a id="η-long-nf-for-id⇔≡𝟙⊎≡𝟘"></a><a id="32700" href="README.html#32700" class="Function">η-long-nf-for-id⇔≡𝟙⊎≡𝟘</a> <a id="32723" class="Symbol">=</a>
+  <a id="32727" href="Graded.Reduction.Zero-one.html#6598" class="Function">Graded.Reduction.Zero-one.η-long-nf-for-id⇔≡𝟙⊎≡𝟘</a>
+
+<a id="32777" class="Comment">-- A type- and resource-preserving procedure that takes a well-typed,</a>
+<a id="32847" class="Comment">-- well-resourced term to one of its η-long normal forms.</a>
+<a id="32905" class="Comment">--</a>
+<a id="32908" class="Comment">-- The procedure makes certain assumptions about types with</a>
+<a id="32968" class="Comment">-- η-equality.</a>
+
+<a id="η-long-normal-forms′"></a><a id="32984" href="README.html#32984" class="Function">η-long-normal-forms′</a> <a id="33005" class="Symbol">=</a> <a id="33007" href="Graded.FullReduction.html#21655" class="Function">Graded.FullReduction.fullRedTerm</a>
+
+<a id="33041" class="Comment">-- The conditions for existence of η-long normal forms are satisfied</a>
+<a id="33110" class="Comment">-- for the unit semiring (which is defined under the assumption that</a>
+<a id="33179" class="Comment">-- 0_M is not allowed).</a>
+
+<a id="unit-full-reduction-assumptions"></a><a id="33204" href="README.html#33204" class="Function">unit-full-reduction-assumptions</a> <a id="33236" class="Symbol">=</a>
+  <a id="33240" href="Graded.Modality.Instances.Unit.html#5424" class="Function">Graded.Modality.Instances.Unit.full-reduction-assumptions</a>
+
+<a id="33299" class="Comment">-- The conditions are satisfied for the erasure semiring if &quot;Σ_&amp;,0^q</a>
+<a id="33368" class="Comment">-- is allowed&quot; implies that 0_M is allowed.</a>
+
+<a id="erasure-full-reduction-assumptions"></a><a id="33413" href="README.html#33413" class="Function">erasure-full-reduction-assumptions</a> <a id="33448" class="Symbol">=</a>
+  <a id="33452" href="Graded.Modality.Instances.Erasure.Properties.html#22254" class="Function">Graded.Modality.Instances.Erasure.Properties.full-reduction-assumptions</a>
+
+<a id="33525" class="Comment">-- The conditions are satisfied for the affine types semiring if</a>
+<a id="33590" class="Comment">-- &quot;Σ_&amp;,0^q is allowed&quot; implies that 0_M is allowed, and Σ_&amp;,ω^q is</a>
+<a id="33658" class="Comment">-- not allowed.</a>
+
+<a id="affine-full-reduction-assumptions"></a><a id="33675" href="README.html#33675" class="Function">affine-full-reduction-assumptions</a> <a id="33709" class="Symbol">=</a>
+  <a id="33713" href="Graded.Modality.Instances.Affine.html#13214" class="Function">Graded.Modality.Instances.Affine.full-reduction-assumptions</a>
+
+<a id="33774" class="Comment">-- The conditions are satisfied for the linear types semiring if</a>
+<a id="33839" class="Comment">-- strong unit types are not allowed (or can be used as sinks), weak</a>
+<a id="33908" class="Comment">-- unit types do not come with η-equality, Σ_&amp;,0^q is not allowed, and</a>
+<a id="33979" class="Comment">-- Σ_&amp;,ω^q is not allowed.</a>
+
+<a id="linear-full-reduction-assumptions"></a><a id="34007" href="README.html#34007" class="Function">linear-full-reduction-assumptions</a> <a id="34041" class="Symbol">=</a>
+  <a id="34045" href="Graded.Modality.Instances.Linearity.html#7632" class="Function">Graded.Modality.Instances.Linearity.full-reduction-assumptions</a>
+
+<a id="34109" class="Comment">-- The conditions are satisfied for the linear or affine types</a>
+<a id="34172" class="Comment">-- semiring if strong unit types are not allowed (or can be used as</a>
+<a id="34240" class="Comment">-- sinks), weak unit types do not come with η-equality, Σ_&amp;,0^q is not</a>
+<a id="34311" class="Comment">-- allowed, Σ_&amp;,01^q is not allowed, and Σ_&amp;,ω^q is not allowed.</a>
+
+<a id="linear-or-affine-full-reduction-assumptions"></a><a id="34377" href="README.html#34377" class="Function">linear-or-affine-full-reduction-assumptions</a> <a id="34421" class="Symbol">=</a>
+  <a id="34425" href="Graded.Modality.Instances.Linear-or-affine.html#124608" class="Function">Graded.Modality.Instances.Linear-or-affine.full-reduction-assumptions</a>
+</pre></body></html>
